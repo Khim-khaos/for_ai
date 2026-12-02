@@ -1,0 +1,969 @@
+﻿[11:51:18] [runner] Лаунчер готов. Выберите цель и нажмите "Собрать и запустить".
+[11:51:20] [runner] Действие запущено.
+[11:51:20] [runner] Обнаружение инструментов сборки...
+[11:51:20] [runner] Visual Studio: D:\program\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat
+[11:51:20] [runner] CMake: E:\programm\cmake\bin\cmake.exe
+[11:51:20] [runner] Git: E:\programm\Git\bin\git.exe
+[11:51:22] [runner] Удалено скомпилированных шейдеров (*.bin): 0
+[11:51:22] [runner] Сборка (Release, cosmic_pathway_game)...
+[11:51:22] [debug] PATH дополнен каталогом git: E:\programm\Git\bin
+[11:51:22] [debug] VSLANG=1033 (сообщения компилятора по-английски).
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+[0/2] Re-checking globbed directories...
+[1/3] RESTAT
+E:\projects\cosmic_pathway\build\Windows\release\cosmic_pathway-coreassetc.exe: importing "E:/projects/cosmic_pathway/games/assets/shaders/marker" -> "E:/projects/cosmic_pathway/build/Windows/release/games/include/private/generated/shaders/games/marker"...
+[2/3] processing cosmic_pathway assets in E:/projects/cosmic_pathway/engine/assets/lua...
+E:\projects\cosmic_pathway\build\Windows\release\cosmic_pathway-coreassetc.exe: importing "E:/projects/cosmic_pathway/engine/assets/lua" -> "E:/projects/cosmic_pathway/build/Windows/release/include/private/generated/lua"...
+[11:51:25] [debug] Процесс завершён с кодом 0
+[11:51:25] [runner] Сборка завершена: OK за 2s
+[11:51:25] [runner] Клавиши во время работы: [r] — перезапустить, [q] — завершить приложение.
+[11:51:25] [runner] Приложение запущено (1 экз.): E:\projects\cosmic_pathway\build\Windows\release\games\cosmic_pathway_game.exe
+[2026-12-02 11:51:26.982] [info] UIBatcher::loadShaders: uniforms tex=true color=true
+[2026-12-02 11:51:26.984] [info] UIBatcher::loadShaders: program handle idx=9 valid=true
+[ui-designer] enabled (Shift+F11 to activate)
+[2026-12-02 11:51:27.159] [info] Presentation settings: vsync=true, msaa_x4=true (runtime toggle: F6/F7)
+[2026-12-02 11:51:27.159] [warning] Frame dt spike clamped: rawDt=0.552739s clampedDt=0.250000s clampCount=1
+[2026-12-02 11:51:29.796] [info] Spawn on life-suitable planet 'SYS-10339144481113268887 b' (ESI=0.88, atmosphere=true, habitable=false)
+[2026-12-02 11:51:29.796] [info] Spawn position: planet=SYS-10339144481113268887 b, surfaceRadius=5.370e+06 m, direction=(0.342, 0.914, -0.218), position=(-1.479e+10, 4.910e+06, -5.005e+09)
+[2026-12-02 11:51:29.796] [info] Procedural world generated via celestial: 8 planets, star=SYS-10339144481113268887
+[2026-12-02 11:51:29.796] [info] Spawn planet: name=SYS-10339144481113268887 b, bodyIndex=1, position=(-1.479e+10, 0.000e+00, -5.004e+09)
+[2026-12-02 11:51:29.796] [info] Primary moon: name=Moon, bodyIndex=9, position=(-1.471e+10, 0.000e+00, -4.794e+09)
+[2026-12-02 11:51:29.796] [info] Spawn position: planet=SYS-10339144481113268887 b, surfaceRadius=5.370e+06 m, direction=(0.342, 0.914, -0.218), position=(1.838e+06, 4.910e+06, -1.169e+06)
+[2026-12-02 11:51:29.797] [info] [PHYS-SETTINGS] penetrationSlop=0.050 velocitySteps=20 positionSteps=4 baumgarte=0.10
+[2026-12-02 11:51:29.797] [info] [DIAG-CONFIG] COSMIC_PATHWAY_DIAG='build' parsed: first-contact=0 contacts=0 triangles=0 hull=0 gravity-fields=0 steps=0 terrain=0 build=1 no-reduction=0
+[2026-12-02 11:51:29.798] [info] GameRenderer programs: planet idx=10 valid=true, atmosphere idx=11 valid=true, star idx=13 valid=true, player idx=14 valid=true, voxel idx=15 valid=true, grass idx=16 valid=true
+[2026-12-02 11:51:29.840] [info] PlayerAnimator: loading animation clips from 2 roots...
+[2026-12-02 11:51:29.840] [info] PlayerAnimator: importing clip 'E:/projects/cosmic_pathway\games/assets/animations/player\Idle/M_Neutral_Stand_Idle_Loop.FBX'...
+[2026-12-02 11:51:29.911] [info] PlayerAnimator: clip 'E:/projects/cosmic_pathway\games/assets/animations/player\Idle/M_Neutral_Stand_Idle_Loop.FBX' imported.
+[2026-12-02 11:51:30.039] [info] PlayerAnimator: 5 clips, 90 skeleton nodes loaded.
+[2026-12-02 11:51:30.039] [info] PlayerAnimator: root correction computed.
+[2026-12-02 11:51:30.060] [info] PlayerAnimator mannequin built: 20 segments, 840 vertices, 4800 indices, bindHeight=1.626
+[2026-12-02 11:51:30.060] [info] PlayerAnimator: output geometry built (mannequin).
+[2026-12-02 11:51:30.061] [info] PlayerAnimator initialized: PlayerAnimator{mode=mannequin, bones=90, clips=5 [M_Neutral_Stand_Idle_Loop 10s] [M_Neutral_Walk_Loop_F 4s] [M_Neutral_Walk_Loop_B 4.03333s] [M_Neutral_Sprint_Loop_F 2s] [M_Neutral_Jump_Loop_Fall 3.33333s], vertices=840, indices=4800}
+[2026-12-02 11:51:30.061] [info] setupPlayer: player animation loaded.
+[2026-12-02 11:51:30.062] [info] Local server started on port 7777 (open=no)
+[2026-12-02 11:51:30.062] [info] Discovery responder listening on UDP port 41234.
+[2026-12-02 11:51:30.062] [info] World loaded from 'saves\world_10339144481113268887.json'.
+[2026-12-02 11:51:30.571] [info] Loaded voxel planet texture sets: rock='E:/projects/cosmic_pathway\games/assets/textures/planets\rock/rock-color.png', grass='E:/projects/cosmic_pathway\games/assets/textures/planets\grass/grass-color.png'.
+[2026-12-02 11:51:30.571] [info] Voxel textures valid: ground_albedo=true ground_normal=true ground_rough=true grass_albedo=true grass_normal=true grass_rough=true
+[2026-12-02 11:51:30.571] [warning] [TERRAIN-COLLIDER] reset: уничтожено коллайдеров=0 (весь рельеф без физической поверхности до перестроения ближних тайлов)
+[2026-12-02 11:51:31.515] [info] Grass field ready: 2337 blades, radius 15.0 m, cell 0.55 m. Voxel mesh ground: material=Turf, normal=(0.342,0.912,-0.225), altitude under camera 11.86 m, analytic radius offset -0.00 m.
+[2026-12-02 11:51:31.516] [info] Planet render state: visible=true, voxelActive=true, renderedVoxelChunks=145, voxelCollisionTris=180224, sphereFallback=false, altitude=9288.25m, camDistance=5370432.77m, viewDotToPlanet=0.9141
+[2026-12-02 11:51:31.516] [info] Player render state: visible=true, fpv=false, position=(1837784.023, 4908902.853, -1169047.763)
+[2026-12-02 11:51:31.519] [info] Build input blocked: palette=false pause=false settings=false admin=false worldMap=false mapView=false cursorCaptured=false
+[2026-12-02 11:51:31.522] [info] Precision budget: regime=surface, altitude=-5357068.01m speed=0.00m/s clipNear=[1.000e-01,2.000e+07] clipFar=[5.000e+04,2.500e+11] clipUltra=[1.000e+09,1.000e+13] maxSimDt=0.0083s lodScale=0.75 shadowScale=0.75 shadowCascades=[1.35,4.50] blend=0.22 rebasePos=5.000e+05 rebaseVel=3.500e+02
+[2026-12-02 11:51:31.522] [warning] [TERRAIN-COLLIDER] reset: уничтожено коллайдеров=145 (весь рельеф без физической поверхности до перестроения ближних тайлов)
+[2026-12-02 11:51:31.533] [info] World loaded: 0 terrain edit(s), 0 column(s) restored.
+[2026-12-02 11:51:31.533] [info] BuildSystem: toolbar restored (activeSlot=-1, filled=5 of 9)
+[2026-12-02 11:51:31.580] [info] [GRAVITY-MODE] COSMIC_PATHWAY_GRAVITY=(не задана) → dynamic-тела используют СУММАРНУЮ гравитацию (тест A)
+[2026-12-02 11:51:32.538] [info] Build input unblocked
+[2026-12-02 11:51:32.772] [info] Spawn snapped to surface: 887.3 m above ground.
+[2026-12-02 11:51:33.460] [info] [TERRAIN_LOD] tiles=249 levels=20 cell=0.50..64.34 m pending=169 edits=0/0
+[2026-12-02 11:51:34.163] [info] [TERRAIN_LOD] tiles=369 levels=20 cell=0.50..514.71 m pending=49 edits=0/0
+[2026-12-02 11:51:34.441] [info] BuildSystem: active slot -> 1
+[2026-12-02 11:51:34.441] [info] [BUILD-SEAT] plane=triple support=(0, 2, 6) sampled=9/9 plane(A,B,C)=(0.000709, 0.005883, -1.000018) spread=0.013183м devMax=+0.000000132м devMin=-0.000000495м normal=(0.341536, 0.912465, -0.225299)
+[2026-12-02 11:51:34.441] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=17.78 physPoint=(1837787.95, 4908900.57, -1169042.17) indexHit=true idxPoint=(1837787.95, 4908900.57, -1169042.17) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837788.29, 4908901.48, -1169042.40) radialGap=0.000m
+[2026-12-02 11:51:34.698] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:34.729] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=17.78 physPoint=(1837787.95, 4908900.57, -1169042.17) indexHit=true idxPoint=(1837787.95, 4908900.57, -1169042.17) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837788.29, 4908901.48, -1169042.40) radialGap=0.000m
+[2026-12-02 11:51:34.963] [info] [BUILD-PAD] op=1 center=(1837788.29, 4908901.48, -1169042.40) half=1.00 probes=25/25 targetRadius=5370421.675 filled=0 carved=0 changed=false reason=no-change deltaMin=-0.0079м deltaMax=+0.0079м deltaMeanAbs=0.0047м deltaMaxAbs=0.0079м threshold=0.2500м (полклетки 0.50м)
+[2026-12-02 11:51:34.963] [info] [BUILD-PLACE] stage=placed op=1 net=0 reason=free welded=0 anchor=1 anchorPos=(0.0000, 0.0000, 0.0000) anchorRot=(0.00000, 0.00000, 0.00000, 1.00000) ghost=(1837788.2927, 4908901.4828, -1169042.4002) localBefore=(0.0000, 0.0000, 0.0000) local=(0.0000, 0.0000, 0.0000) world=(1837788.2927, 4908901.4828, -1169042.4002) actual=not_ready localErr=n/a pad=0 cells=(0, 0, 0) span=(2, 2, 2) size=(2.0, 2.0, 2.0)
+[2026-12-02 11:51:34.963] [info] [BUILD-NET] stage=placed net=0 mode=separate blocks=1 bodies=0 pending=1 mass(computed)=400.0кг massBodies(computed)=0.0кг origin(measured)=(0.0000, 0.0000, 0.0000) bodyId=0x00000000 comBodies(computed)=(0.0000, 0.0000, 0.0000) comOffset(computed)=(0.0000, 0.0000, 0.0000) comNetwork(computed)=(0.0000, 0.0000, 0.0000) maxLocalDrift(computed)=0.000000м anchor=no-anchor
+[2026-12-02 11:51:34.963] [info] [BUILD-TRACE] op=1 reason=normal-ok valid=true physHit=true physDist=17.78 physPoint=(1837787.95, 4908900.57, -1169042.17) indexHit=true idxPoint=(1837787.95, 4908900.57, -1169042.17) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837788.29, 4908901.48, -1169042.40) radialGap=0.000m surfN=(0.342, 0.912, -0.225) surfGap=-0.000m
+[2026-12-02 11:51:34.963] [info] [BUILD-SEAT] op=1 plane=triple support=(0, 2, 6) sampled=9/9 plane(A,B,C)=(0.000709075, 0.005883005, -1.000017586) spread=0.013183414м devMax=+0.000000132м devMin=-0.000000494м normal=(0.341536, 0.912465, -0.225299) dotNormalRadial=+0.999982
+    probe0 world=(1837786.937, 4908900.711, -1169043.143) radius=5370421.667349 height=-1.006574428 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.000000 hitBody=0x00800055 hitSubShape=0xFFFF6FE5 hitPoint=(1837786.937, 4908900.711, -1169043.143)
+    probe1 world=(1837787.873, 4908900.360, -1169043.143) radius=5370421.667415 height=-1.005865245 dev=+0.000000132 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x00800055 hitSubShape=0xFFFFAFFC hitPoint=(1837787.873, 4908900.360, -1169043.143)
+    probe2 world=(1837788.810, 4908900.010, -1169043.144) radius=5370421.667481 height=-1.005156326 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF4F9C hitPoint=(1837788.810, 4908900.010, -1169043.144)
+    probe3 world=(1837787.016, 4908900.922, -1169042.169) radius=5370421.675161 height=-1.000691613 dev=-0.000000089 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF2FE0 hitPoint=(1837787.016, 4908900.922, -1169042.169)
+    probe4 world=(1837787.952, 4908900.571, -1169042.169) radius=5370421.675227 height=-0.999982443 dev=+0.000000030 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF0FF7 hitPoint=(1837787.952, 4908900.571, -1169042.169)
+    probe5 world=(1837788.889, 4908900.221, -1169042.169) radius=5370421.675292 height=-0.999273656 dev=-0.000000233 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFFCF93 hitPoint=(1837788.889, 4908900.221, -1169042.169)
+    probe6 world=(1837787.095, 4908901.133, -1169041.195) radius=5370421.682973 height=-0.994808621 dev=-0.000000000 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF1005 hitPoint=(1837787.095, 4908901.133, -1169041.195)
+    probe7 world=(1837788.031, 4908900.782, -1169041.195) radius=5370421.683038 height=-0.994099645 dev=-0.000000074 | ray from +0.10м down: HIT  dist=0.000001 hitBody=0x00800055 hitSubShape=0xFFFF500A hitPoint=(1837788.031, 4908900.782, -1169041.195)
+    probe8 world=(1837788.968, 4908900.432, -1169041.195) radius=5370421.683104 height=-0.993391014 dev=-0.000000494 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x00800055 hitSubShape=0xFFFF2F93 hitPoint=(1837788.968, 4908900.432, -1169041.195)
+[2026-12-02 11:51:34.963] [info] [BUILD-SPAWN] op=1 entity=90 motion=Dynamic net=0 anchor=true requested=(1837788.293, 4908901.483, -1169042.400) f32=(1837788.250, 4908901.500, -1169042.375) dF32=0.052 half=(1.00, 1.00, 1.00) mass=400.0 fric=1.00 rot=(-0.112, 0.020, -0.177, 0.978)
+[2026-12-02 11:51:34.963] [info] BuildSystem: placed [Block 2x2x2] op=1 at cell (0, 0, 0) [anchor] rot=(-0.112, 0.020, -0.177, 0.978) gap=-0.000m surfN=(0.342, 0.912, -0.225) spawn=(1837788.29, 4908901.48, -1169042.40) seatSpread=0.013m
+[2026-12-02 11:51:34.965] [warning] [PHYS-SPAWN] тело создано со смещением 0.052 м от запрошенной позиции (float32-Transform): entity=90
+[2026-12-02 11:51:34.979] [info] [ANCHOR-VEL] entity=90 network=0 engines=0 brake=0.00000 м/с speedBefore=0.00000 speedAfter=0.00000 wroteVelocity=false dampersEnabled=true gravityAppliedBy=game(force) joltGravityFactor=0
+[2026-12-02 11:51:34.979] [info] BuildSystem: block id=0 bodyId resolved -> 0x00800058
+[2026-12-02 11:51:34.979] [info] [BUILD-SPAWN] op=1 id=0x00800058 entity=90 motion=Dynamic net=0 anchor=true requested=(1837788.293, 4908901.483, -1169042.400) actual=(1837788.293, 4908901.483, -1169042.400) dReq=0.0000 v0=(0.000, 0.000, -0.000) |v0|=0.0000 w0=(-0.000, -0.000, 0.000) active=true sleeping=false
+[2026-12-02 11:51:34.979] [info] [BUILD-PLACE] stage=body-ready op=1 net=0 welded=0 anchor=1 actual=(1837788.2927, 4908901.4828, -1169042.4002) actualLocal=(0.0000, 0.0000, 0.0000) expectedLocal=(0.0000, 0.0000, 0.0000) localErr=(+0.000000, +0.000000, +0.000000) |localErr|=0.000000м spawnErr=0.000000м anchor=ok
+[2026-12-02 11:51:34.979] [info] [BUILD-NET] stage=body-ready net=0 mode=separate blocks=1 bodies=1 pending=0 mass(computed)=400.0кг massBodies(computed)=400.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837788.2927, 4908901.4828, -1169042.4002) comOffset(computed)=(0.0000, 0.0000, 0.0000) comNetwork(computed)=(0.0000, 0.0000, 0.0000) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:34.979] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.54 physPoint=(1837787.09, 4908901.11, -1169042.88) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.06, 4908901.41, -1169043.15) radialGap=0.000m
+[2026-12-02 11:51:35.129] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:35.129] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, -0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:35.129] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=true sleeping=false pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:35.198] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:35.295] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:35.295] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:35.295] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=true sleeping=false pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:35.312] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.54 physPoint=(1837787.09, 4908901.11, -1169042.88) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.06, 4908901.41, -1169043.15) radialGap=0.000m
+[2026-12-02 11:51:35.462] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:35.462] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:35.462] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=true sleeping=false pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:35.480] [info] [ANCHOR-VEL] entity=90 network=0 engines=0 brake=0.00000 м/с speedBefore=0.00000 speedAfter=0.00000 wroteVelocity=false dampersEnabled=true gravityAppliedBy=game(force) joltGravityFactor=0
+[2026-12-02 11:51:35.628] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:35.628] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:35.628] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:35.645] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.54 physPoint=(1837787.09, 4908901.11, -1169042.88) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.06, 4908901.41, -1169043.15) radialGap=0.000m
+[2026-12-02 11:51:35.698] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:35.795] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:35.795] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:35.795] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:35.829] [info] BuildSystem: active slot -> 2
+[2026-12-02 11:51:35.961] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:35.961] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:35.961] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:35.978] [info] [ANCHOR-VEL] entity=90 network=0 engines=0 brake=0.00000 м/с speedBefore=0.00000 speedAfter=0.00000 wroteVelocity=false dampersEnabled=true gravityAppliedBy=game(force) joltGravityFactor=0
+[2026-12-02 11:51:35.978] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.63 physPoint=(1837787.32, 4908901.73, -1169043.03) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:36.128] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:36.128] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:36.128] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:36.198] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:36.295] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:36.295] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:36.295] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:36.312] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.63 physPoint=(1837787.32, 4908901.73, -1169043.03) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:36.463] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:36.463] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:36.463] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:36.479] [info] [ANCHOR-VEL] entity=90 network=0 engines=0 brake=0.00000 м/с speedBefore=0.00000 speedAfter=0.00000 wroteVelocity=false dampersEnabled=true gravityAppliedBy=game(force) joltGravityFactor=0
+[2026-12-02 11:51:36.628] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:36.629] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:36.629] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:36.645] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.63 physPoint=(1837787.32, 4908901.73, -1169043.03) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:36.697] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:36.795] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:36.795] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:36.795] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:36.962] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:36.962] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:36.962] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:36.978] [info] [ANCHOR-VEL] entity=90 network=0 engines=0 brake=0.00000 м/с speedBefore=0.00000 speedAfter=0.00000 wroteVelocity=false dampersEnabled=true gravityAppliedBy=game(force) joltGravityFactor=0
+[2026-12-02 11:51:36.978] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.24 physPoint=(1837787.36, 4908901.84, -1169042.11) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837786.76, 4908901.66, -1169041.80) radialGap=0.000m
+[2026-12-02 11:51:37.128] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:37.128] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:37.128] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:37.197] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:37.295] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:37.295] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:37.295] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:37.311] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.24 physPoint=(1837787.36, 4908901.84, -1169042.11) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837786.76, 4908901.66, -1169041.80) radialGap=0.000m
+[2026-12-02 11:51:37.463] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:37.463] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, -0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:37.463] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:37.478] [info] [ANCHOR-VEL] entity=90 network=0 engines=0 brake=0.00000 м/с speedBefore=0.00000 speedAfter=0.00000 wroteVelocity=false dampersEnabled=true gravityAppliedBy=game(force) joltGravityFactor=0
+[2026-12-02 11:51:37.545] [info] [BUILD-PLACE] stage=placed op=2 net=0 reason=anchor-lattice welded=1 anchor=0 anchorPos=(1837788.2927, 4908901.4828, -1169042.4002) anchorRot=(-0.11155, 0.02028, -0.17698, 0.97766) ghost=(1837786.7567, 4908901.6579, -1169041.8002) localBefore=(-1.5000, -0.0615, 0.2842) local=(-1.5000, -0.5000, 0.5000) world=(1837786.7567, 4908901.6579, -1169041.8002) actual=not_ready localErr=n/a pad=0 cells=(-1, 0, 1) span=(1, 1, 1) size=(1.0, 1.0, 1.0)
+[2026-12-02 11:51:37.545] [info] [BUILD-NET] stage=placed net=0 mode=separate blocks=2 bodies=1 pending=1 mass(computed)=460.0кг massBodies(computed)=400.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837788.2927, 4908901.4828, -1169042.4002) comOffset(computed)=(0.0000, 0.0000, 0.0000) comNetwork(computed)=(-0.1957, -0.0652, 0.0652) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:37.545] [info] [BUILD-TRACE] op=2 reason=target-block valid=true physHit=true physDist=17.24 physPoint=(1837787.36, 4908901.84, -1169042.11) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837786.76, 4908901.66, -1169041.80) radialGap=0.000m surfN=(0.000, 0.000, 0.000) surfGap=0.000m
+[2026-12-02 11:51:37.545] [info] [BUILD-SEAT] op=2 plane=triple support=(0, 2, 6) sampled=9/9 plane(A,B,C)=(0.000709075, 0.005883005, -1.000017586) spread=0.013183414м devMax=+0.000000132м devMin=-0.000000494м normal=(0.341536, 0.912465, -0.225299) dotNormalRadial=+0.999982
+    probe0 world=(1837786.937, 4908900.711, -1169043.143) radius=5370421.667349 height=-1.006574428 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837786.971, 4908900.802, -1169043.165)
+    probe1 world=(1837787.873, 4908900.360, -1169043.143) radius=5370421.667415 height=-1.005865245 dev=+0.000000132 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.907, 4908900.452, -1169043.165)
+    probe2 world=(1837788.810, 4908900.010, -1169043.144) radius=5370421.667481 height=-1.005156326 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF4F9C hitPoint=(1837788.810, 4908900.010, -1169043.144)
+    probe3 world=(1837787.016, 4908900.922, -1169042.169) radius=5370421.675161 height=-1.000691613 dev=-0.000000089 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.050, 4908901.013, -1169042.191)
+    probe4 world=(1837787.952, 4908900.571, -1169042.169) radius=5370421.675227 height=-0.999982443 dev=+0.000000030 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.987, 4908900.663, -1169042.191)
+    probe5 world=(1837788.889, 4908900.221, -1169042.169) radius=5370421.675292 height=-0.999273656 dev=-0.000000233 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFFCF93 hitPoint=(1837788.889, 4908900.221, -1169042.169)
+    probe6 world=(1837787.095, 4908901.133, -1169041.195) radius=5370421.682973 height=-0.994808621 dev=-0.000000000 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF1005 hitPoint=(1837787.095, 4908901.133, -1169041.195)
+    probe7 world=(1837788.031, 4908900.782, -1169041.195) radius=5370421.683038 height=-0.994099645 dev=-0.000000074 | ray from +0.10м down: HIT  dist=0.000001 hitBody=0x00800055 hitSubShape=0xFFFF500A hitPoint=(1837788.031, 4908900.782, -1169041.195)
+    probe8 world=(1837788.968, 4908900.432, -1169041.195) radius=5370421.683104 height=-0.993391014 dev=-0.000000494 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x00800055 hitSubShape=0xFFFF2F93 hitPoint=(1837788.968, 4908900.432, -1169041.195)
+[2026-12-02 11:51:37.545] [info] [BUILD-SPAWN] op=2 entity=91 motion=Kinematic net=0 anchor=false requested=(1837786.757, 4908901.658, -1169041.800) f32=(1837786.750, 4908901.500, -1169041.750) dF32=0.166 half=(0.50, 0.50, 0.50) mass=60.0 fric=1.00 rot=(-0.112, 0.020, -0.177, 0.978)
+[2026-12-02 11:51:37.545] [info] BuildSystem: placed [Block 1x1x1] op=2 at cell (-1, 0, 1) [welded] rot=(-0.112, 0.020, -0.177, 0.978) gap=0.000m surfN=(0.000, 0.000, 0.000) spawn=(1837786.76, 4908901.66, -1169041.80) seatSpread=-1.000m
+[2026-12-02 11:51:37.545] [info] BuildSystem: weld local=(-1.500, -0.500, 0.500) spawn=(1837786.76, 4908901.66, -1169041.80)
+[2026-12-02 11:51:37.545] [info] BuildSystem: network 0 frozen (kinematic)
+[2026-12-02 11:51:37.547] [warning] [PHYS-SPAWN] тело создано со смещением 0.166 м от запрошенной позиции (float32-Transform): entity=91
+[2026-12-02 11:51:37.561] [info] BuildSystem: block id=1 bodyId resolved -> 0x00800059
+[2026-12-02 11:51:37.561] [info] [BUILD-SPAWN] op=2 id=0x00800059 entity=91 motion=Kinematic net=0 anchor=false requested=(1837786.757, 4908901.658, -1169041.800) actual=(1837786.757, 4908901.658, -1169041.800) dReq=0.0000 v0=(0.000, 0.000, 0.000) |v0|=0.0000 w0=(0.000, 0.000, 0.000) active=true sleeping=false
+[2026-12-02 11:51:37.561] [info] [BUILD-PLACE] stage=body-ready op=2 net=0 welded=1 anchor=0 actual=(1837786.7567, 4908901.6579, -1169041.8002) actualLocal=(-1.5000, -0.5000, 0.5000) expectedLocal=(-1.5000, -0.5000, 0.5000) localErr=(+0.000000, +0.000000, +0.000000) |localErr|=0.000000м spawnErr=0.000000м anchor=ok
+[2026-12-02 11:51:37.561] [info] [BUILD-NET] stage=body-ready net=0 mode=separate blocks=2 bodies=2 pending=0 mass(computed)=460.0кг massBodies(computed)=460.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837788.0923, 4908901.5056, -1169042.3220) comOffset(computed)=(-0.2003, 0.0228, 0.0783) comNetwork(computed)=(-0.1957, -0.0652, 0.0652) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:37.628] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:37.628] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:37.628] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=true sleeping=false pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:37.645] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.82 physPoint=(1837787.06, 4908901.95, -1169042.39) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.10, 4908902.57, -1169042.03) radialGap=0.000m
+[2026-12-02 11:51:37.697] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:37.794] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:37.794] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:37.794] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=true sleeping=false pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:37.961] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:37.961] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:37.961] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=true sleeping=false pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:37.978] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.82 physPoint=(1837787.06, 4908901.95, -1169042.39) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.10, 4908902.57, -1169042.03) radialGap=0.000m
+[2026-12-02 11:51:38.128] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:38.128] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:38.128] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:38.178] [info] [BUILD-PLACE] stage=placed op=3 net=0 reason=anchor-lattice welded=1 anchor=0 anchorPos=(1837788.2927, 4908901.4828, -1169042.4002) anchorRot=(-0.11155, 0.02028, -0.17698, 0.97766) ghost=(1837787.0982, 4908902.5704, -1169042.0255) localBefore=(-1.3120, 0.5000, 0.0117) local=(-1.5000, 0.5000, 0.5000) world=(1837787.0982, 4908902.5704, -1169042.0255) actual=not_ready localErr=n/a pad=0 cells=(-1, 1, 1) span=(1, 1, 1) size=(1.0, 1.0, 1.0)
+[2026-12-02 11:51:38.178] [info] [BUILD-NET] stage=placed net=0 mode=separate blocks=3 bodies=2 pending=1 mass(computed)=520.0кг massBodies(computed)=460.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837788.0923, 4908901.5056, -1169042.3220) comOffset(computed)=(-0.2003, 0.0228, 0.0783) comNetwork(computed)=(-0.3462, 0.0000, 0.1154) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:38.178] [info] [BUILD-TRACE] op=3 reason=target-block valid=true physHit=true physDist=16.82 physPoint=(1837787.06, 4908901.95, -1169042.39) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.10, 4908902.57, -1169042.03) radialGap=0.000m surfN=(0.000, 0.000, 0.000) surfGap=0.000m
+[2026-12-02 11:51:40.457] [info] [BUILD-SEAT] op=3 plane=triple support=(0, 2, 6) sampled=9/9 plane(A,B,C)=(0.000709075, 0.005883005, -1.000017586) spread=0.013183414м devMax=+0.000000132м devMin=-0.000000494м normal=(0.341536, 0.912465, -0.225299) dotNormalRadial=+0.999982
+    probe0 world=(1837786.937, 4908900.711, -1169043.143) radius=5370421.667349 height=-1.006574428 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837786.971, 4908900.802, -1169043.165)
+    probe1 world=(1837787.873, 4908900.360, -1169043.143) radius=5370421.667415 height=-1.005865245 dev=+0.000000132 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.907, 4908900.452, -1169043.165)
+    probe2 world=(1837788.810, 4908900.010, -1169043.144) radius=5370421.667481 height=-1.005156326 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF4F9C hitPoint=(1837788.810, 4908900.010, -1169043.144)
+    probe3 world=(1837787.016, 4908900.922, -1169042.169) radius=5370421.675161 height=-1.000691613 dev=-0.000000089 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.050, 4908901.013, -1169042.191)
+    probe4 world=(1837787.952, 4908900.571, -1169042.169) radius=5370421.675227 height=-0.999982443 dev=+0.000000030 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.987, 4908900.663, -1169042.191)
+    probe5 world=(1837788.889, 4908900.221, -1169042.169) radius=5370421.675292 height=-0.999273656 dev=-0.000000233 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFFCF93 hitPoint=(1837788.889, 4908900.221, -1169042.169)
+    probe6 world=(1837787.095, 4908901.133, -1169041.195) radius=5370421.682973 height=-0.994808621 dev=-0.000000000 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF1005 hitPoint=(1837787.095, 4908901.133, -1169041.195)
+    probe7 world=(1837788.031, 4908900.782, -1169041.195) radius=5370421.683038 height=-0.994099645 dev=-0.000000074 | ray from +0.10м down: HIT  dist=0.000001 hitBody=0x00800055 hitSubShape=0xFFFF500A hitPoint=(1837788.031, 4908900.782, -1169041.195)
+    probe8 world=(1837788.968, 4908900.432, -1169041.195) radius=5370421.683104 height=-0.993391014 dev=-0.000000494 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x00800055 hitSubShape=0xFFFF2F93 hitPoint=(1837788.968, 4908900.432, -1169041.195)
+[2026-12-02 11:51:40.457] [info] [BUILD-SPAWN] op=3 entity=92 motion=Kinematic net=0 anchor=false requested=(1837787.098, 4908902.570, -1169042.025) f32=(1837787.125, 4908902.500, -1169042.000) dF32=0.079 half=(0.50, 0.50, 0.50) mass=60.0 fric=1.00 rot=(-0.112, 0.020, -0.177, 0.978)
+[2026-12-02 11:51:40.457] [info] BuildSystem: placed [Block 1x1x1] op=3 at cell (-1, 1, 1) [welded] rot=(-0.112, 0.020, -0.177, 0.978) gap=0.000m surfN=(0.000, 0.000, 0.000) spawn=(1837787.10, 4908902.57, -1169042.03) seatSpread=-1.000m
+[2026-12-02 11:51:40.457] [info] BuildSystem: weld local=(-1.500, 0.500, 0.500) spawn=(1837787.10, 4908902.57, -1169042.03)
+[2026-12-02 11:51:40.459] [warning] [PHYS-SPAWN] тело создано со смещением 0.079 м от запрошенной позиции (float32-Transform): entity=92
+[2026-12-02 11:51:40.461] [info] BuildSystem: block id=1 bodyId resolved -> 0x0080005A
+[2026-12-02 11:51:40.461] [info] [BUILD-SPAWN] op=3 id=0x0080005A entity=92 motion=Kinematic net=0 anchor=false requested=(1837787.098, 4908902.570, -1169042.025) actual=(1837787.098, 4908902.570, -1169042.025) dReq=0.0000 v0=(0.000, 0.000, 0.000) |v0|=0.0000 w0=(0.000, 0.000, 0.000) active=true sleeping=false
+[2026-12-02 11:51:40.461] [info] [BUILD-PLACE] stage=body-ready op=3 net=0 welded=1 anchor=0 actual=(1837787.0982, 4908902.5704, -1169042.0255) actualLocal=(-1.5000, 0.5000, 0.5000) expectedLocal=(-1.5000, 0.5000, 0.5000) localErr=(+0.000000, +0.000000, +0.000000) |localErr|=0.000000м spawnErr=0.000000м anchor=ok
+[2026-12-02 11:51:40.461] [info] [BUILD-NET] stage=body-ready net=0 mode=separate blocks=3 bodies=3 pending=0 mass(computed)=520.0кг massBodies(computed)=520.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837787.9776, 4908901.6285, -1169042.2878) comOffset(computed)=(-0.3151, 0.1457, 0.1125) comNetwork(computed)=(-0.3462, 0.0000, 0.1154) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:40.479] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:40.479] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:40.479] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:40.482] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.02 physPoint=(1837787.49, 4908902.18, -1169042.66) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:40.494] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:40.513] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:40.513] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:40.513] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:40.661] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:40.661] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:40.661] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:40.677] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.02 physPoint=(1837787.49, 4908902.18, -1169042.66) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:40.827] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:40.827] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:40.827] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:40.912] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:40.993] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:40.994] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:40.994] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:41.010] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.02 physPoint=(1837787.49, 4908902.18, -1169042.66) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:41.160] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:41.160] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:41.160] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:41.327] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:41.327] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:41.327] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:41.343] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.02 physPoint=(1837787.49, 4908902.18, -1169042.66) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:41.412] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:41.494] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:41.494] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:41.494] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:41.660] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:41.660] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:41.660] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:41.677] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.49 physPoint=(1837787.04, 4908900.98, -1169042.93) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.74, 4908901.80, -1169042.77) radialGap=0.000m
+[2026-12-02 11:51:41.827] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:41.827] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:41.827] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:41.912] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:41.993] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:41.993] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:41.993] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:42.010] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.49 physPoint=(1837787.04, 4908900.98, -1169042.93) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.74, 4908901.80, -1169042.77) radialGap=0.000m
+[2026-12-02 11:51:42.160] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:42.160] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:42.160] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:42.327] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:42.327] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:42.327] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:42.343] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.47 physPoint=(1837788.32, 4908900.87, -1169043.30) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.47, 4908900.53, -1169043.75) radialGap=0.000m
+[2026-12-02 11:51:42.413] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:42.493] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:42.493] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:42.493] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:42.660] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:42.660] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:42.660] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:42.677] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.96 physPoint=(1837787.34, 4908901.19, -1169043.28) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.46, 4908900.67, -1169044.72) radialGap=0.000m
+[2026-12-02 11:51:42.777] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=15.64 physPoint=(1837786.83, 4908900.94, -1169042.38) indexHit=true idxPoint=(1837786.83, 4908900.94, -1169042.38) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837785.74, 4908901.80, -1169042.77) radialGap=0.000m
+[2026-12-02 11:51:42.827] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:42.827] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:42.827] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:42.843] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.56 physPoint=(1837787.02, 4908900.94, -1169042.23) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:42.913] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:42.993] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:42.993] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:42.993] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:43.160] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:43.160] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:43.160] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:43.176] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.85 physPoint=(1837787.13, 4908901.22, -1169042.30) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.74, 4908901.80, -1169042.77) radialGap=0.000m
+[2026-12-02 11:51:43.326] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:43.326] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:43.326] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:43.412] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:43.493] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:43.493] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:43.493] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:43.510] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.85 physPoint=(1837787.13, 4908901.22, -1169042.30) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.74, 4908901.80, -1169042.77) radialGap=0.000m
+[2026-12-02 11:51:43.660] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:43.660] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:43.660] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:43.826] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:43.826] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:43.826] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:43.843] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.95 physPoint=(1837787.32, 4908901.75, -1169042.42) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.74, 4908901.80, -1169042.77) radialGap=0.000m
+[2026-12-02 11:51:43.912] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:43.993] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:43.993] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:43.993] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:44.159] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:44.159] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:44.159] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:44.176] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.95 physPoint=(1837787.32, 4908901.75, -1169042.42) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.74, 4908901.80, -1169042.77) radialGap=0.000m
+[2026-12-02 11:51:44.326] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:44.326] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:44.326] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:44.411] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:44.492] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:44.492] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:44.492] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:44.509] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.26 physPoint=(1837787.25, 4908901.27, -1169043.30) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:44.659] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:44.659] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:44.659] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:44.826] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:44.826] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:44.826] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:44.842] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.26 physPoint=(1837787.25, 4908901.27, -1169043.30) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837786.52, 4908901.03, -1169044.72) radialGap=0.000m
+[2026-12-02 11:51:44.911] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:44.993] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:44.993] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:44.993] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:45.159] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:45.159] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:45.159] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:45.176] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.22 physPoint=(1837787.17, 4908901.34, -1169043.21) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.74, 4908901.80, -1169042.77) radialGap=0.000m
+[2026-12-02 11:51:45.326] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:45.326] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:45.326] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:45.411] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:45.494] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:45.494] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:45.494] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:45.509] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.75 physPoint=(1837787.15, 4908901.29, -1169042.45) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:45.659] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:45.659] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:45.659] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:45.825] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:45.825] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:45.825] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:45.842] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.91 physPoint=(1837787.39, 4908901.92, -1169042.60) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:45.911] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:45.992] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:45.992] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:45.992] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:46.159] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:46.159] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:46.159] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:46.175] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.91 physPoint=(1837787.39, 4908901.92, -1169042.60) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m
+[2026-12-02 11:51:46.325] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:46.325] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:46.325] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:46.325] [info] [BUILD-PLACE] stage=placed op=4 net=0 reason=anchor-lattice welded=1 anchor=0 anchorPos=(1837788.2927, 4908901.4828, -1169042.4002) anchorRot=(-0.11155, 0.02028, -0.17698, 0.97766) ghost=(1837787.0191, 4908902.3594, -1169042.9998) localBefore=(-1.5000, 0.1389, -0.1716) local=(-1.5000, 0.5000, -0.5000) world=(1837787.0191, 4908902.3594, -1169042.9998) actual=not_ready localErr=n/a pad=0 cells=(-1, 1, 0) span=(1, 1, 1) size=(1.0, 1.0, 1.0)
+[2026-12-02 11:51:46.325] [info] [BUILD-NET] stage=placed net=0 mode=separate blocks=4 bodies=3 pending=1 mass(computed)=580.0кг massBodies(computed)=520.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837787.9776, 4908901.6285, -1169042.2878) comOffset(computed)=(-0.3151, 0.1457, 0.1125) comNetwork(computed)=(-0.4655, 0.0517, 0.0517) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:46.325] [info] [BUILD-TRACE] op=4 reason=target-block valid=true physHit=true physDist=14.91 physPoint=(1837787.39, 4908901.92, -1169042.60) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.02, 4908902.36, -1169043.00) radialGap=0.000m surfN=(0.000, 0.000, 0.000) surfGap=0.000m
+[2026-12-02 11:51:46.326] [info] [BUILD-SEAT] op=4 plane=triple support=(0, 2, 6) sampled=9/9 plane(A,B,C)=(0.000709075, 0.005883005, -1.000017586) spread=0.013183414м devMax=+0.000000132м devMin=-0.000000494м normal=(0.341536, 0.912465, -0.225299) dotNormalRadial=+0.999982
+    probe0 world=(1837786.937, 4908900.711, -1169043.143) radius=5370421.667349 height=-1.006574428 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837786.971, 4908900.802, -1169043.165)
+    probe1 world=(1837787.873, 4908900.360, -1169043.143) radius=5370421.667415 height=-1.005865245 dev=+0.000000132 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.907, 4908900.452, -1169043.165)
+    probe2 world=(1837788.810, 4908900.010, -1169043.144) radius=5370421.667481 height=-1.005156326 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF4F9C hitPoint=(1837788.810, 4908900.010, -1169043.144)
+    probe3 world=(1837787.016, 4908900.922, -1169042.169) radius=5370421.675161 height=-1.000691613 dev=-0.000000089 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.050, 4908901.013, -1169042.191)
+    probe4 world=(1837787.952, 4908900.571, -1169042.169) radius=5370421.675227 height=-0.999982443 dev=+0.000000030 | ray from +0.10м down: HIT  dist=-0.100000 hitBody=0x00800058 hitSubShape=0xFFFFFFFF hitPoint=(1837787.987, 4908900.663, -1169042.191)
+    probe5 world=(1837788.889, 4908900.221, -1169042.169) radius=5370421.675292 height=-0.999273656 dev=-0.000000233 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFFCF93 hitPoint=(1837788.889, 4908900.221, -1169042.169)
+    probe6 world=(1837787.095, 4908901.133, -1169041.195) radius=5370421.682973 height=-0.994808621 dev=-0.000000000 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x00800055 hitSubShape=0xFFFF1005 hitPoint=(1837787.095, 4908901.133, -1169041.195)
+    probe7 world=(1837788.031, 4908900.782, -1169041.195) radius=5370421.683038 height=-0.994099645 dev=-0.000000074 | ray from +0.10м down: HIT  dist=0.000001 hitBody=0x00800055 hitSubShape=0xFFFF500A hitPoint=(1837788.031, 4908900.782, -1169041.195)
+    probe8 world=(1837788.968, 4908900.432, -1169041.195) radius=5370421.683104 height=-0.993391014 dev=-0.000000494 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x00800055 hitSubShape=0xFFFF2F93 hitPoint=(1837788.968, 4908900.432, -1169041.195)
+[2026-12-02 11:51:46.326] [info] [BUILD-SPAWN] op=4 entity=93 motion=Kinematic net=0 anchor=false requested=(1837787.019, 4908902.359, -1169043.000) f32=(1837787.000, 4908902.500, -1169043.000) dF32=0.142 half=(0.50, 0.50, 0.50) mass=60.0 fric=1.00 rot=(-0.112, 0.020, -0.177, 0.978)
+[2026-12-02 11:51:46.326] [info] BuildSystem: placed [Block 1x1x1] op=4 at cell (-1, 1, 0) [welded] rot=(-0.112, 0.020, -0.177, 0.978) gap=0.000m surfN=(0.000, 0.000, 0.000) spawn=(1837787.02, 4908902.36, -1169043.00) seatSpread=-1.000m
+[2026-12-02 11:51:46.326] [info] BuildSystem: weld local=(-1.500, 0.500, -0.500) spawn=(1837787.02, 4908902.36, -1169043.00)
+[2026-12-02 11:51:46.328] [warning] [PHYS-SPAWN] тело создано со смещением 0.142 м от запрошенной позиции (float32-Transform): entity=93
+[2026-12-02 11:51:46.342] [info] BuildSystem: block id=1 bodyId resolved -> 0x0080005B
+[2026-12-02 11:51:46.342] [info] [BUILD-SPAWN] op=4 id=0x0080005B entity=93 motion=Kinematic net=0 anchor=false requested=(1837787.019, 4908902.359, -1169043.000) actual=(1837787.019, 4908902.359, -1169043.000) dReq=0.0000 v0=(0.000, 0.000, 0.000) |v0|=0.0000 w0=(0.000, 0.000, 0.000) active=true sleeping=false
+[2026-12-02 11:51:46.342] [info] [BUILD-PLACE] stage=body-ready op=4 net=0 welded=1 anchor=0 actual=(1837787.0191, 4908902.3594, -1169042.9998) actualLocal=(-1.5000, 0.5000, -0.5000) expectedLocal=(-1.5000, 0.5000, -0.5000) localErr=(+0.000000, +0.000000, +0.000000) |localErr|=0.000000м spawnErr=0.000000м anchor=ok
+[2026-12-02 11:51:46.342] [info] [BUILD-NET] stage=body-ready net=0 mode=separate blocks=4 bodies=4 pending=0 mass(computed)=580.0кг massBodies(computed)=580.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837787.8784, 4908901.7041, -1169042.3614) comOffset(computed)=(-0.4142, 0.2213, 0.0388) comNetwork(computed)=(-0.4655, 0.0517, 0.0517) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:46.411] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:46.493] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:46.493] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:46.493] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:46.509] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=13.60 physPoint=(1837786.47, 4908902.33, -1169043.45) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837786.94, 4908902.15, -1169043.96) radialGap=0.000m
+[2026-12-02 11:51:46.658] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:46.658] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:46.658] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:46.826] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:46.826] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:46.826] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:46.842] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.07 physPoint=(1837787.01, 4908902.04, -1169043.44) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837786.94, 4908902.15, -1169043.97) radialGap=0.000m
+[2026-12-02 11:51:46.911] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:46.992] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:46.992] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:46.992] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:47.159] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:47.159] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:47.159] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:47.176] [info] [BUILD-SEAT] plane=triple support=(1, 6, 8) sampled=9/9 plane(A,B,C)=(0.000708, 0.005882, -0.500009) spread=0.006590м devMax=+0.000000000м devMin=-0.000000126м normal=(0.341538, 0.912465, -0.225299)
+[2026-12-02 11:51:47.176] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=20.88 physPoint=(1837792.59, 4908899.32, -1169040.22) indexHit=true idxPoint=(1837792.59, 4908899.32, -1169040.22) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837792.76, 4908899.77, -1169040.34) radialGap=0.000m
+[2026-12-02 11:51:47.234] [info] [BUILD-SEAT] plane=triple support=(0, 2, 8) sampled=9/9 plane(A,B,C)=(0.000708, 0.005882, -0.500009) spread=0.006590м devMax=+0.000000135м devMin=-0.000000055м normal=(0.341538, 0.912465, -0.225299)
+[2026-12-02 11:51:47.325] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:47.325] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:47.325] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:47.342] [info] [BUILD-SEAT] plane=triple support=(1, 6, 8) sampled=9/9 plane(A,B,C)=(0.000708, 0.005882, -0.500009) spread=0.006590м devMax=+0.000000004м devMin=-0.000000137м normal=(0.341538, 0.912465, -0.225299)
+[2026-12-02 11:51:47.375] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.93 physPoint=(1837789.03, 4908900.91, -1169043.36) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.47, 4908900.53, -1169043.75) radialGap=0.000m
+[2026-12-02 11:51:47.411] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:47.491] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:47.491] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:47.491] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:47.659] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:47.659] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:47.659] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:47.708] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.97 physPoint=(1837787.23, 4908901.47, -1169043.34) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.47, 4908900.53, -1169043.75) radialGap=0.000m
+[2026-12-02 11:51:47.825] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:47.825] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:47.825] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:47.911] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:47.992] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:47.992] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:47.992] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:48.042] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.97 physPoint=(1837787.23, 4908901.47, -1169043.34) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.47, 4908900.53, -1169043.75) radialGap=0.000m
+[2026-12-02 11:51:48.158] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:48.158] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:48.158] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:48.325] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:48.325] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:48.325] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:48.376] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.97 physPoint=(1837787.23, 4908901.47, -1169043.34) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.47, 4908900.53, -1169043.75) radialGap=0.000m
+[2026-12-02 11:51:48.410] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:48.441] [info] BuildSystem: active slot -> 3
+[2026-12-02 11:51:48.492] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:48.492] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:48.492] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:48.658] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:48.658] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:48.658] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:48.708] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.97 physPoint=(1837787.23, 4908901.47, -1169043.34) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.54, 4908902.32, -1169044.57) radialGap=0.000m
+[2026-12-02 11:51:48.825] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:48.825] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:48.825] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:48.910] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:48.991] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:48.991] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:48.991] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:49.041] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.99 physPoint=(1837787.32, 4908901.42, -1169043.33) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.54, 4908902.32, -1169044.57) radialGap=0.000m
+[2026-12-02 11:51:49.158] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:49.158] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:49.158] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:49.275] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=15.73 physPoint=(1837788.63, 4908900.06, -1169043.23) indexHit=true idxPoint=(1837788.63, 4908900.06, -1169043.23) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837789.07, 4908900.71, -1169044.35) radialGap=0.000m
+[2026-12-02 11:51:49.325] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:49.325] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:49.325] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:49.410] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:49.491] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:49.491] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:49.491] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:49.608] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=15.24 physPoint=(1837788.48, 4908899.99, -1169043.70) indexHit=true idxPoint=(1837788.48, 4908899.99, -1169043.70) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837789.07, 4908900.71, -1169044.35) radialGap=0.000m
+[2026-12-02 11:51:49.658] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:49.658] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:49.658] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:49.824] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:49.824] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:49.824] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:49.910] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:49.941] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=15.23 physPoint=(1837788.03, 4908900.26, -1169043.32) indexHit=true idxPoint=(1837788.03, 4908900.26, -1169043.32) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837789.07, 4908900.71, -1169044.35) radialGap=0.000m
+[2026-12-02 11:51:49.991] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:49.991] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:49.991] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:50.158] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:50.158] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:50.158] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:50.158] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.42 physPoint=(1837788.07, 4908900.31, -1169043.15) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.73, 4908899.80, -1169044.12) radialGap=0.000m
+[2026-12-02 11:51:50.324] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:50.324] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:50.324] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:50.410] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:50.491] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:50.491] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:50.491] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:50.491] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.67 physPoint=(1837787.90, 4908901.95, -1169043.50) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.54, 4908902.32, -1169044.57) radialGap=0.000m
+[2026-12-02 11:51:50.657] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:50.657] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:50.657] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:50.824] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:50.824] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:50.824] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:50.824] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.92 physPoint=(1837787.26, 4908902.18, -1169043.49) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.54, 4908902.32, -1169044.57) radialGap=0.000m
+[2026-12-02 11:51:50.910] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:50.991] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:50.991] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:50.991] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:51.157] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:51.157] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:51.157] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:51.157] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.78 physPoint=(1837787.11, 4908901.78, -1169043.39) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.54, 4908902.32, -1169044.57) radialGap=0.000m
+[2026-12-02 11:51:51.324] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:51.324] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:51.324] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:51.410] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:51.491] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:51.491] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:51.491] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:51.492] [info] BuildSystem: ghost invalid (occupied) at cell (-1, -1, -1) center=(1837786.97, 4908900.80, -1169043.17) burial=0.90m surfN=(0.000, 0.000, 0.000)
+[2026-12-02 11:51:51.492] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.73 physPoint=(1837787.25, 4908901.73, -1169043.40) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837786.97, 4908900.80, -1169043.17) radialGap=0.000m
+[2026-12-02 11:51:51.507] [info] BuildSystem: ghost VALID (ok) at cell (-1, 0, -3) center=(1837787.12, 4908901.20, -1169045.32) burial=0.00m surfN=(0.000, 0.000, 0.000)
+[2026-12-02 11:51:51.657] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:51.657] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:51.657] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:51.824] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:51.824] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:51.824] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:51.824] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.48 physPoint=(1837788.61, 4908901.26, -1169043.40) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.06, 4908900.85, -1169045.32) radialGap=0.000m
+[2026-12-02 11:51:51.910] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:51.991] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:51.991] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:51.991] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:52.157] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:52.157] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:52.157] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:52.157] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.48 physPoint=(1837788.61, 4908901.26, -1169043.40) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.06, 4908900.85, -1169045.32) radialGap=0.000m
+[2026-12-02 11:51:52.324] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:52.324] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:52.324] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:52.409] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:52.491] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:52.491] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:52.491] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:52.491] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.47 physPoint=(1837788.59, 4908901.27, -1169043.41) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.06, 4908900.85, -1169045.32) radialGap=0.000m
+[2026-12-02 11:51:52.657] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:52.657] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:52.657] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:52.823] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:52.823] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:52.823] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:52.824] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.32 physPoint=(1837787.36, 4908901.76, -1169043.41) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.40, 4908902.32, -1169043.37) radialGap=0.000m
+[2026-12-02 11:51:52.909] [info] [TERRAIN_LOD] tiles=424 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:52.990] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:52.990] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:52.990] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:53.157] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:53.157] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:53.157] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:53.157] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.28 physPoint=(1837787.21, 4908901.82, -1169043.41) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.12, 4908901.20, -1169045.32) radialGap=0.000m
+[2026-12-02 11:51:53.190] [info] BuildSystem: ghost invalid (occupied) at cell (-1, -1, -1) center=(1837786.97, 4908900.80, -1169043.17) burial=0.90m surfN=(0.000, 0.000, 0.000)
+[2026-12-02 11:51:53.207] [info] BuildSystem: ghost VALID (ok) at cell (-1, 0, -3) center=(1837787.12, 4908901.20, -1169045.32) burial=0.00m surfN=(0.000, 0.000, 0.000)
+[2026-12-02 11:51:53.323] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:53.323] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:53.323] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:53.409] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:53.457] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=15.94 physPoint=(1837788.05, 4908900.26, -1169043.27) indexHit=true idxPoint=(1837788.05, 4908900.26, -1169043.27) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837789.07, 4908900.71, -1169044.35) radialGap=0.000m
+[2026-12-02 11:51:53.490] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:53.490] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:53.490] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:53.540] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.53 physPoint=(1837787.68, 4908900.51, -1169043.16) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.73, 4908899.80, -1169044.12) radialGap=0.000m
+[2026-12-02 11:51:53.657] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:53.657] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:53.657] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:53.773] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=15.72 physPoint=(1837787.85, 4908900.37, -1169043.15) indexHit=true idxPoint=(1837787.85, 4908900.37, -1169043.15) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837789.07, 4908900.71, -1169044.35) radialGap=0.000m
+[2026-12-02 11:51:53.823] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:53.823] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:53.823] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:53.909] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:53.990] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:53.990] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:53.990] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:53.990] [info] [BUILD-SEAT] plane=triple support=(0, 2, 6) sampled=9/9 plane(A,B,C)=(0.000708, 0.005881, -1.000018) spread=0.013178м devMax=+0.000000208м devMin=-0.000000546м normal=(0.341537, 0.912465, -0.225299)
+[2026-12-02 11:51:54.007] [info] [BUILD-SEAT] plane=triple support=(1, 6, 8) sampled=9/9 plane(A,B,C)=(0.000708, 0.005881, -1.000018) spread=0.013177м devMax=+0.000000172м devMin=-0.000000536м normal=(0.341538, 0.912465, -0.225298)
+[2026-12-02 11:51:54.023] [info] [BUILD-SEAT] plane=triple support=(0, 5, 6) sampled=9/9 plane(A,B,C)=(0.000708, 0.005880, -1.000018) spread=0.013175м devMax=+0.000000281м devMin=-0.000000327м normal=(0.341538, 0.912465, -0.225298)
+[2026-12-02 11:51:54.040] [info] [BUILD-SEAT] plane=triple support=(2, 3, 8) sampled=9/9 plane(A,B,C)=(0.000708, 0.005879, -1.000018) spread=0.013174м devMax=+0.000000346м devMin=-0.000000313м normal=(0.341539, 0.912465, -0.225297)
+[2026-12-02 11:51:54.073] [info] [BUILD-SEAT] plane=triple support=(0, 2, 6) sampled=9/9 plane(A,B,C)=(0.000707, 0.005875, -1.000017) spread=0.013164м devMax=+0.000000118м devMin=-0.000000606м normal=(0.341541, 0.912465, -0.225295)
+[2026-12-02 11:51:54.090] [info] [BUILD-SEAT] plane=triple support=(0, 5, 6) sampled=9/9 plane(A,B,C)=(0.000706, 0.005866, -1.000017) spread=0.013144м devMax=+0.000000100м devMin=-0.000000493м normal=(0.341548, 0.912463, -0.225290)
+[2026-12-02 11:51:54.107] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=77.39 physPoint=(1837834.17, 4908875.28, -1169074.52) indexHit=true idxPoint=(1837834.17, 4908875.28, -1169074.52) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837834.51, 4908876.19, -1169074.75) radialGap=0.000m
+[2026-12-02 11:51:54.157] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:54.157] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:54.157] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:54.173] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.57 physPoint=(1837786.57, 4908902.58, -1169043.48) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837786.61, 4908902.68, -1169044.53) radialGap=0.000m
+[2026-12-02 11:51:54.323] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:54.323] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:54.323] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:54.409] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:54.490] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:54.490] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:54.490] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:54.508] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.52 physPoint=(1837786.52, 4908902.44, -1169042.85) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.48, 4908902.53, -1169042.40) radialGap=0.000m
+[2026-12-02 11:51:54.656] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:54.656] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:54.656] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:54.823] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:54.823] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:54.823] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:54.840] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.00 physPoint=(1837787.14, 4908901.27, -1169043.25) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.40, 4908902.32, -1169043.37) radialGap=0.000m
+[2026-12-02 11:51:54.909] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:54.989] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:54.989] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:54.989] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:55.156] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:55.156] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:55.156] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:55.173] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.41 physPoint=(1837786.33, 4908901.94, -1169041.68) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.56, 4908902.75, -1169041.43) radialGap=0.000m
+[2026-12-02 11:51:55.240] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=16.24 physPoint=(1837786.96, 4908901.20, -1169041.15) indexHit=true idxPoint=(1837786.96, 4908901.20, -1169041.15) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837787.51, 4908902.26, -1169040.45) radialGap=0.000m
+[2026-12-02 11:51:55.323] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:55.323] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:55.323] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:55.408] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:55.489] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:55.490] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:55.490] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:55.573] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=16.24 physPoint=(1837786.96, 4908901.20, -1169041.15) indexHit=true idxPoint=(1837786.96, 4908901.20, -1169041.15) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837787.51, 4908902.26, -1169040.45) radialGap=0.000m
+[2026-12-02 11:51:55.656] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:55.656] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:55.656] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:55.673] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.64 physPoint=(1837787.33, 4908901.13, -1169041.22) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837787.17, 4908901.34, -1169040.23) radialGap=0.000m
+[2026-12-02 11:51:55.822] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:55.822] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:55.822] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:55.873] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=17.73 physPoint=(1837788.26, 4908900.70, -1169041.19) indexHit=true idxPoint=(1837788.26, 4908900.70, -1169041.19) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837788.45, 4908901.90, -1169040.45) radialGap=0.000m
+[2026-12-02 11:51:55.908] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:55.989] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:55.989] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:55.989] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:56.156] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:56.156] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:56.156] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:56.206] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=17.70 physPoint=(1837788.13, 4908901.19, -1169039.41) indexHit=true idxPoint=(1837788.13, 4908901.19, -1169039.41) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837788.53, 4908902.12, -1169039.48) radialGap=0.000m
+[2026-12-02 11:51:56.322] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:56.322] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:56.322] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:56.408] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:56.490] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:56.490] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:56.490] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:56.539] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=19.66 physPoint=(1837790.05, 4908900.18, -1169040.58) indexHit=true idxPoint=(1837790.05, 4908900.18, -1169040.58) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837790.32, 4908901.20, -1169040.45) radialGap=0.000m
+[2026-12-02 11:51:56.589] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.23 physPoint=(1837787.99, 4908901.36, -1169041.32) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.45, 4908901.90, -1169040.45) radialGap=0.000m
+[2026-12-02 11:51:56.656] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:56.656] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:56.656] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:56.822] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:56.822] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:56.822] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:56.908] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:56.922] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=17.34 physPoint=(1837788.20, 4908901.77, -1169041.43) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837788.45, 4908901.90, -1169040.45) radialGap=0.000m
+[2026-12-02 11:51:56.989] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:56.989] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:56.989] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:57.156] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:57.156] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:57.156] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:57.256] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.71 physPoint=(1837786.69, 4908902.90, -1169042.13) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.82, 4908903.45, -1169042.63) radialGap=0.000m
+[2026-12-02 11:51:57.322] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:57.322] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:57.322] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:57.408] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:57.507] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:57.507] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:57.507] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:57.606] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.71 physPoint=(1837786.69, 4908902.90, -1169042.13) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.82, 4908903.45, -1169042.63) radialGap=0.000m
+[2026-12-02 11:51:57.672] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:57.672] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:57.672] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:57.855] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:57.855] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:57.855] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:57.955] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.58 physPoint=(1837786.58, 4908902.60, -1169042.06) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.48, 4908902.53, -1169042.40) radialGap=0.000m
+[2026-12-02 11:51:57.974] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:58.022] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:58.022] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:58.022] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:58.188] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:58.188] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:58.188] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:58.288] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.58 physPoint=(1837786.58, 4908902.60, -1169042.06) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.48, 4908902.53, -1169042.40) radialGap=0.000m
+[2026-12-02 11:51:58.355] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:58.355] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:58.355] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:58.372] [info] [BUILD-PLACE] stage=placed op=5 net=0 reason=anchor-lattice welded=1 anchor=0 anchorPos=(1837788.2927, 4908901.4828, -1169042.4002) anchorRot=(-0.11155, 0.02028, -0.17698, 0.97766) ghost=(1837785.4831, 4908902.5345, -1169042.3998) localBefore=(-3.0000, 0.3567, 0.4343) local=(-3.0000, 0.0000, 0.0000) world=(1837785.4831, 4908902.5345, -1169042.3998) actual=not_ready localErr=n/a pad=0 cells=(-3, 0, 0) span=(2, 2, 2) size=(2.0, 2.0, 2.0)
+[2026-12-02 11:51:58.372] [info] [BUILD-NET] stage=placed net=0 mode=separate blocks=5 bodies=4 pending=1 mass(computed)=830.0кг massBodies(computed)=580.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837787.8784, 4908901.7041, -1169042.3614) comOffset(computed)=(-0.4142, 0.2213, 0.0388) comNetwork(computed)=(-1.2289, 0.0361, 0.0361) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:58.372] [info] [BUILD-TRACE] op=5 reason=target-block valid=true physHit=true physDist=15.58 physPoint=(1837786.58, 4908902.60, -1169042.06) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837785.48, 4908902.53, -1169042.40) radialGap=0.000m surfN=(0.000, 0.000, 0.000) surfGap=0.000m
+[2026-12-02 11:51:58.372] [info] [BUILD-SEAT] op=5 plane=triple support=(0, 5, 6) sampled=9/9 plane(A,B,C)=(0.000706054, 0.005866538, -1.000017439) spread=0.013144513м devMax=+0.000000150м devMin=-0.000000440м normal=(0.341548, 0.912463, -0.225290) dotNormalRadial=+0.999983
+    probe0 world=(1837833.118, 4908875.493, -1169075.270) radius=5370421.413479 height=-1.006555001 dev=+0.000000000 | ray from +0.10м down: HIT  dist=0.000001 hitBody=0x0080002D hitSubShape=0xFFFFB0A9 hitPoint=(1837833.118, 4908875.493, -1169075.270)
+    probe1 world=(1837834.054, 4908875.142, -1169075.270) radius=5370421.413543 height=-1.005848889 dev=+0.000000071 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x0080002D hitSubShape=0xFFFFF0A9 hitPoint=(1837834.054, 4908875.142, -1169075.270)
+    probe2 world=(1837834.991, 4908874.792, -1169075.270) radius=5370421.413607 height=-1.005142769 dev=+0.000000150 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x0080002D hitSubShape=0xFFFF10BB hitPoint=(1837834.991, 4908874.792, -1169075.270)
+    probe3 world=(1837833.197, 4908875.704, -1169074.295) radius=5370421.421275 height=-1.000688551 dev=+0.000000014 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x0080002D hitSubShape=0xFFFF7264 hitPoint=(1837833.197, 4908875.704, -1169074.295)
+    probe4 world=(1837834.133, 4908875.353, -1169074.295) radius=5370421.421339 height=-0.999982542 dev=-0.000000018 | ray from +0.10м down: HIT  dist=-0.000003 hitBody=0x0080002D hitSubShape=0xFFFF3264 hitPoint=(1837834.133, 4908875.353, -1169074.295)
+    probe5 world=(1837835.070, 4908875.003, -1169074.296) radius=5370421.421402 height=-0.999276483 dev=+0.000000000 | ray from +0.10м down: HIT  dist=0.000000 hitBody=0x0080002D hitSubShape=0xFFFF323F hitPoint=(1837835.070, 4908875.003, -1169074.296)
+    probe6 world=(1837833.276, 4908875.915, -1169073.321) radius=5370421.429071 height=-0.994822130 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.000004 hitBody=0x0080002D hitSubShape=0xFFFF9264 hitPoint=(1837833.276, 4908875.915, -1169073.321)
+    probe7 world=(1837834.213, 4908875.564, -1169073.321) radius=5370421.429135 height=-0.994116065 dev=+0.000000024 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x0080002D hitSubShape=0xFFFFD264 hitPoint=(1837834.213, 4908875.564, -1169073.321)
+    probe8 world=(1837835.149, 4908875.213, -1169073.321) radius=5370421.429198 height=-0.993410488 dev=-0.000000440 | ray from +0.10м down: HIT  dist=0.000002 hitBody=0x0080002D hitSubShape=0xFFFF723F hitPoint=(1837835.149, 4908875.213, -1169073.321)
+[2026-12-02 11:51:58.372] [info] [BUILD-SPAWN] op=5 entity=94 motion=Kinematic net=0 anchor=false requested=(1837785.483, 4908902.535, -1169042.400) f32=(1837785.500, 4908902.500, -1169042.375) dF32=0.046 half=(1.00, 1.00, 1.00) mass=250.0 fric=1.00 rot=(-0.112, 0.020, -0.177, 0.978)
+[2026-12-02 11:51:58.372] [info] BuildSystem: placed [Cockpit 2x2x2] op=5 at cell (-3, 0, 0) [welded] rot=(-0.112, 0.020, -0.177, 0.978) gap=0.000m surfN=(0.000, 0.000, 0.000) spawn=(1837785.48, 4908902.53, -1169042.40) seatSpread=-1.000m
+[2026-12-02 11:51:58.372] [info] BuildSystem: weld local=(-3.000, 0.000, 0.000) spawn=(1837785.48, 4908902.53, -1169042.40)
+[2026-12-02 11:51:58.374] [warning] [PHYS-SPAWN] тело создано со смещением 0.046 м от запрошенной позиции (float32-Transform): entity=94
+[2026-12-02 11:51:58.388] [info] BuildSystem: block id=2 bodyId resolved -> 0x0080005C
+[2026-12-02 11:51:58.388] [info] [BUILD-SPAWN] op=5 id=0x0080005C entity=94 motion=Kinematic net=0 anchor=false requested=(1837785.483, 4908902.535, -1169042.400) actual=(1837785.483, 4908902.535, -1169042.400) dReq=0.0000 v0=(0.000, 0.000, 0.000) |v0|=0.0000 w0=(0.000, 0.000, 0.000) active=true sleeping=false
+[2026-12-02 11:51:58.388] [info] [BUILD-PLACE] stage=body-ready op=5 net=0 welded=1 anchor=0 actual=(1837785.4831, 4908902.5345, -1169042.3998) actualLocal=(-3.0000, 0.0000, 0.0000) expectedLocal=(-3.0000, 0.0000, 0.0000) localErr=(+0.000000, +0.000000, +0.000000) |localErr|=0.000000м spawnErr=0.000000м anchor=ok
+[2026-12-02 11:51:58.388] [info] [BUILD-NET] stage=body-ready net=0 mode=separate blocks=5 bodies=5 pending=0 mass(computed)=830.0кг massBodies(computed)=830.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837787.1569, 4908901.9542, -1169042.3730) comOffset(computed)=(-1.1357, 0.4714, 0.0273) comNetwork(computed)=(-1.2289, 0.0361, 0.0361) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:51:58.475] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:58.522] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:58.522] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:58.522] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:58.622] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=13.52 physPoint=(1837784.81, 4908903.59, -1169041.63) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837784.37, 4908905.27, -1169041.88) radialGap=0.000m
+[2026-12-02 11:51:58.688] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:58.688] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:58.689] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:58.855] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:58.855] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:58.855] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:58.955] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=13.52 physPoint=(1837784.81, 4908903.59, -1169041.63) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837784.37, 4908905.27, -1169041.88) radialGap=0.000m
+[2026-12-02 11:51:58.974] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:59.021] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:59.021] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:59.022] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:59.206] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:59.206] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:59.206] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:59.272] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.52 physPoint=(1837784.76, 4908903.45, -1169041.84) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837783.69, 4908903.45, -1169041.43) radialGap=0.000m
+[2026-12-02 11:51:59.338] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:59.338] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:59.338] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:59.474] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:51:59.505] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:59.505] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:59.505] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:59.605] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.94 physPoint=(1837784.62, 4908903.08, -1169042.92) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837783.61, 4908903.24, -1169042.40) radialGap=0.000m
+[2026-12-02 11:51:59.672] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:59.672] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:59.672] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:59.838] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:51:59.838] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:51:59.838] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:51:59.938] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.94 physPoint=(1837784.62, 4908903.08, -1169042.92) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837783.61, 4908903.24, -1169042.40) radialGap=0.000m
+[2026-12-02 11:51:59.974] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:00.005] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:00.005] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:00.005] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:00.171] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:00.171] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:00.171] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:00.255] [info] BuildSystem: active slot -> 4
+[2026-12-02 11:52:00.271] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.94 physPoint=(1837784.62, 4908903.08, -1169042.92) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837783.61, 4908903.24, -1169042.40) radialGap=0.000m
+[2026-12-02 11:52:00.338] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:00.338] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:00.338] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:00.474] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:00.505] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:00.505] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:00.505] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:00.605] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.94 physPoint=(1837784.62, 4908903.08, -1169042.92) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837783.61, 4908903.24, -1169042.40) radialGap=0.000m
+[2026-12-02 11:52:00.672] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:00.672] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:00.672] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:00.839] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:00.839] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:00.839] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:00.938] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.94 physPoint=(1837784.62, 4908903.08, -1169042.92) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837783.61, 4908903.24, -1169042.40) radialGap=0.000m
+[2026-12-02 11:52:00.974] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:01.005] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:01.005] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:01.005] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:01.171] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:01.171] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:01.171] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:01.271] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.94 physPoint=(1837784.62, 4908903.08, -1169042.92) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837783.61, 4908903.24, -1169042.40) radialGap=0.000m
+[2026-12-02 11:52:01.337] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:01.338] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:01.338] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:01.474] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:01.505] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:01.506] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:01.506] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:01.588] [info] [BUILD-PLACE] stage=placed op=6 net=0 reason=anchor-lattice welded=1 anchor=0 anchorPos=(1837788.2927, 4908901.4828, -1169042.4002) anchorRot=(-0.11155, 0.02028, -0.17698, 0.97766) ghost=(1837783.6100, 4908903.2357, -1169042.3994) localBefore=(-5.0000, 0.3211, -0.4617) local=(-5.0000, 0.0000, 0.0000) world=(1837783.6100, 4908903.2357, -1169042.3994) actual=not_ready localErr=n/a pad=0 cells=(-5, 0, 0) span=(2, 2, 2) size=(2.0, 2.0, 2.0)
+[2026-12-02 11:52:01.588] [info] [BUILD-NET] stage=placed net=0 mode=separate blocks=6 bodies=5 pending=1 mass(computed)=1430.0кг massBodies(computed)=830.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837787.1569, 4908901.9542, -1169042.3730) comOffset(computed)=(-1.1357, 0.4714, 0.0273) comNetwork(computed)=(-2.8112, 0.0210, 0.0210) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:52:01.588] [info] [BUILD-TRACE] op=6 reason=target-block valid=true physHit=true physDist=15.94 physPoint=(1837784.62, 4908903.08, -1169042.92) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837783.61, 4908903.24, -1169042.40) radialGap=0.000m surfN=(0.000, 0.000, 0.000) surfGap=0.000m
+[2026-12-02 11:52:01.588] [info] [BUILD-SEAT] op=6 plane=triple support=(0, 5, 6) sampled=9/9 plane(A,B,C)=(0.000706054, 0.005866538, -1.000017439) spread=0.013144513м devMax=+0.000000150м devMin=-0.000000440м normal=(0.341548, 0.912463, -0.225290) dotNormalRadial=+0.999983
+    probe0 world=(1837833.118, 4908875.493, -1169075.270) radius=5370421.413479 height=-1.006555001 dev=+0.000000000 | ray from +0.10м down: HIT  dist=0.000001 hitBody=0x0080002D hitSubShape=0xFFFFB0A9 hitPoint=(1837833.118, 4908875.493, -1169075.270)
+    probe1 world=(1837834.054, 4908875.142, -1169075.270) radius=5370421.413543 height=-1.005848889 dev=+0.000000071 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x0080002D hitSubShape=0xFFFFF0A9 hitPoint=(1837834.054, 4908875.142, -1169075.270)
+    probe2 world=(1837834.991, 4908874.792, -1169075.270) radius=5370421.413607 height=-1.005142769 dev=+0.000000150 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x0080002D hitSubShape=0xFFFF10BB hitPoint=(1837834.991, 4908874.792, -1169075.270)
+    probe3 world=(1837833.197, 4908875.704, -1169074.295) radius=5370421.421275 height=-1.000688551 dev=+0.000000014 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x0080002D hitSubShape=0xFFFF7264 hitPoint=(1837833.197, 4908875.704, -1169074.295)
+    probe4 world=(1837834.133, 4908875.353, -1169074.295) radius=5370421.421339 height=-0.999982542 dev=-0.000000018 | ray from +0.10м down: HIT  dist=-0.000003 hitBody=0x0080002D hitSubShape=0xFFFF3264 hitPoint=(1837834.133, 4908875.353, -1169074.295)
+    probe5 world=(1837835.070, 4908875.003, -1169074.296) radius=5370421.421402 height=-0.999276483 dev=+0.000000000 | ray from +0.10м down: HIT  dist=0.000000 hitBody=0x0080002D hitSubShape=0xFFFF323F hitPoint=(1837835.070, 4908875.003, -1169074.296)
+    probe6 world=(1837833.276, 4908875.915, -1169073.321) radius=5370421.429071 height=-0.994822130 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.000004 hitBody=0x0080002D hitSubShape=0xFFFF9264 hitPoint=(1837833.276, 4908875.915, -1169073.321)
+    probe7 world=(1837834.213, 4908875.564, -1169073.321) radius=5370421.429135 height=-0.994116065 dev=+0.000000024 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x0080002D hitSubShape=0xFFFFD264 hitPoint=(1837834.213, 4908875.564, -1169073.321)
+    probe8 world=(1837835.149, 4908875.213, -1169073.321) radius=5370421.429198 height=-0.993410488 dev=-0.000000440 | ray from +0.10м down: HIT  dist=0.000002 hitBody=0x0080002D hitSubShape=0xFFFF723F hitPoint=(1837835.149, 4908875.213, -1169073.321)
+[2026-12-02 11:52:01.588] [info] [BUILD-SPAWN] op=6 entity=101 motion=Kinematic net=0 anchor=false requested=(1837783.610, 4908903.236, -1169042.399) f32=(1837783.625, 4908903.000, -1169042.375) dF32=0.237 half=(1.00, 1.00, 1.00) mass=600.0 fric=1.00 rot=(-0.112, 0.020, -0.177, 0.978)
+[2026-12-02 11:52:01.588] [info] BuildSystem: placed [Engine 2x2x2] op=6 at cell (-5, 0, 0) [welded] rot=(-0.112, 0.020, -0.177, 0.978) gap=0.000m surfN=(0.000, 0.000, 0.000) spawn=(1837783.61, 4908903.24, -1169042.40) seatSpread=-1.000m
+[2026-12-02 11:52:01.588] [info] BuildSystem: weld local=(-5.000, 0.000, 0.000) spawn=(1837783.61, 4908903.24, -1169042.40)
+[2026-12-02 11:52:01.590] [warning] [PHYS-SPAWN] тело создано со смещением 0.237 м от запрошенной позиции (float32-Transform): entity=101
+[2026-12-02 11:52:01.604] [info] BuildSystem: block id=3 bodyId resolved -> 0x00800063
+[2026-12-02 11:52:01.604] [info] [BUILD-SPAWN] op=6 id=0x00800063 entity=101 motion=Kinematic net=0 anchor=false requested=(1837783.610, 4908903.236, -1169042.399) actual=(1837783.610, 4908903.236, -1169042.399) dReq=0.0000 v0=(0.000, 0.000, 0.000) |v0|=0.0000 w0=(0.000, 0.000, 0.000) active=true sleeping=false
+[2026-12-02 11:52:01.604] [info] [BUILD-PLACE] stage=body-ready op=6 net=0 welded=1 anchor=0 actual=(1837783.6100, 4908903.2357, -1169042.3994) actualLocal=(-5.0000, 0.0000, 0.0000) expectedLocal=(-5.0000, 0.0000, 0.0000) localErr=(+0.000000, +0.000000, +0.000000) |localErr|=0.000000м spawnErr=0.000000м anchor=ok
+[2026-12-02 11:52:01.604] [info] [BUILD-NET] stage=body-ready net=0 mode=separate blocks=6 bodies=6 pending=0 mass(computed)=1430.0кг massBodies(computed)=1430.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837785.6687, 4908902.4919, -1169042.3841) comOffset(computed)=(-2.6239, 1.0091, 0.0162) comNetwork(computed)=(-2.8112, 0.0210, 0.0210) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:52:01.604] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=13.87 physPoint=(1837782.86, 4908904.07, -1169042.49) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837782.42, 4908905.76, -1169042.85) radialGap=0.000m
+[2026-12-02 11:52:01.671] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:01.671] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:01.671] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:01.838] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:01.838] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:01.838] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:01.938] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.03 physPoint=(1837782.85, 4908904.06, -1169042.49) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837782.42, 4908905.76, -1169042.85) radialGap=0.000m
+[2026-12-02 11:52:01.973] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:01.988] [info] BuildSystem: ghost invalid (player-overlap) at cell (-7, 0, 0) center=(1837781.74, 4908903.94, -1169042.40) burial=0.00m surfN=(0.000, 0.000, 0.000)
+[2026-12-02 11:52:02.004] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:02.004] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:02.004] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:02.004] [info] BuildSystem: ghost VALID (ok) at cell (-7, 0, 0) center=(1837781.74, 4908903.94, -1169042.40) burial=0.00m surfN=(0.000, 0.000, 0.000)
+[2026-12-02 11:52:02.171] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:02.171] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:02.171] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:02.271] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=15.54 physPoint=(1837782.80, 4908903.92, -1169042.46) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837781.74, 4908903.94, -1169042.40) radialGap=0.000m
+[2026-12-02 11:52:02.337] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:02.337] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:02.337] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:02.337] [info] BuildSystem: active slot -> 5
+[2026-12-02 11:52:02.473] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:02.505] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:02.505] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:02.505] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:02.604] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.26 physPoint=(1837782.77, 4908903.85, -1169042.44) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837781.74, 4908903.94, -1169042.40) radialGap=0.000m
+[2026-12-02 11:52:02.671] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:02.671] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:02.671] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:02.837] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:02.837] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:02.837] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:02.937] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=16.26 physPoint=(1837782.77, 4908903.85, -1169042.44) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837781.74, 4908903.94, -1169042.40) radialGap=0.000m
+[2026-12-02 11:52:02.973] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:03.004] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:03.004] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:03.004] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:03.037] [info] [BUILD-PLACE] stage=placed op=7 net=0 reason=anchor-lattice welded=1 anchor=0 anchorPos=(1837788.2927, 4908901.4828, -1169042.4002) anchorRot=(-0.11155, 0.02028, -0.17698, 0.97766) ghost=(1837781.7369, 4908903.9369, -1169042.3991) localBefore=(-7.0000, 0.2887, 0.0246) local=(-7.0000, 0.0000, 0.0000) world=(1837781.7369, 4908903.9369, -1169042.3991) actual=not_ready localErr=n/a pad=0 cells=(-7, 0, 0) span=(2, 2, 2) size=(2.0, 2.0, 2.0)
+[2026-12-02 11:52:03.037] [info] [BUILD-NET] stage=placed net=0 mode=separate blocks=7 bodies=6 pending=1 mass(computed)=1780.0кг massBodies(computed)=1430.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837785.6687, 4908902.4919, -1169042.3841) comOffset(computed)=(-2.6239, 1.0091, 0.0162) comNetwork(computed)=(-3.6348, 0.0169, 0.0169) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:52:03.037] [info] [BUILD-TRACE] op=7 reason=target-block valid=true physHit=true physDist=16.26 physPoint=(1837782.77, 4908903.85, -1169042.44) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837781.74, 4908903.94, -1169042.40) radialGap=0.000m surfN=(0.000, 0.000, 0.000) surfGap=0.000m
+[2026-12-02 11:52:03.037] [info] [BUILD-SEAT] op=7 plane=triple support=(0, 5, 6) sampled=9/9 plane(A,B,C)=(0.000706054, 0.005866538, -1.000017439) spread=0.013144513м devMax=+0.000000150м devMin=-0.000000440м normal=(0.341548, 0.912463, -0.225290) dotNormalRadial=+0.999983
+    probe0 world=(1837833.118, 4908875.493, -1169075.270) radius=5370421.413479 height=-1.006555001 dev=+0.000000000 | ray from +0.10м down: HIT  dist=0.000001 hitBody=0x0080002D hitSubShape=0xFFFFB0A9 hitPoint=(1837833.118, 4908875.493, -1169075.270)
+    probe1 world=(1837834.054, 4908875.142, -1169075.270) radius=5370421.413543 height=-1.005848889 dev=+0.000000071 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x0080002D hitSubShape=0xFFFFF0A9 hitPoint=(1837834.054, 4908875.142, -1169075.270)
+    probe2 world=(1837834.991, 4908874.792, -1169075.270) radius=5370421.413607 height=-1.005142769 dev=+0.000000150 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x0080002D hitSubShape=0xFFFF10BB hitPoint=(1837834.991, 4908874.792, -1169075.270)
+    probe3 world=(1837833.197, 4908875.704, -1169074.295) radius=5370421.421275 height=-1.000688551 dev=+0.000000014 | ray from +0.10м down: HIT  dist=-0.000001 hitBody=0x0080002D hitSubShape=0xFFFF7264 hitPoint=(1837833.197, 4908875.704, -1169074.295)
+    probe4 world=(1837834.133, 4908875.353, -1169074.295) radius=5370421.421339 height=-0.999982542 dev=-0.000000018 | ray from +0.10м down: HIT  dist=-0.000003 hitBody=0x0080002D hitSubShape=0xFFFF3264 hitPoint=(1837834.133, 4908875.353, -1169074.295)
+    probe5 world=(1837835.070, 4908875.003, -1169074.296) radius=5370421.421402 height=-0.999276483 dev=+0.000000000 | ray from +0.10м down: HIT  dist=0.000000 hitBody=0x0080002D hitSubShape=0xFFFF323F hitPoint=(1837835.070, 4908875.003, -1169074.296)
+    probe6 world=(1837833.276, 4908875.915, -1169073.321) radius=5370421.429071 height=-0.994822130 dev=+0.000000000 | ray from +0.10м down: HIT  dist=-0.000004 hitBody=0x0080002D hitSubShape=0xFFFF9264 hitPoint=(1837833.276, 4908875.915, -1169073.321)
+    probe7 world=(1837834.213, 4908875.564, -1169073.321) radius=5370421.429135 height=-0.994116065 dev=+0.000000024 | ray from +0.10м down: HIT  dist=-0.000002 hitBody=0x0080002D hitSubShape=0xFFFFD264 hitPoint=(1837834.213, 4908875.564, -1169073.321)
+    probe8 world=(1837835.149, 4908875.213, -1169073.321) radius=5370421.429198 height=-0.993410488 dev=-0.000000440 | ray from +0.10м down: HIT  dist=0.000002 hitBody=0x0080002D hitSubShape=0xFFFF723F hitPoint=(1837835.149, 4908875.213, -1169073.321)
+[2026-12-02 11:52:03.037] [info] [BUILD-SPAWN] op=7 entity=102 motion=Kinematic net=0 anchor=false requested=(1837781.737, 4908903.937, -1169042.399) f32=(1837781.750, 4908904.000, -1169042.375) dF32=0.069 half=(1.00, 1.00, 1.00) mass=350.0 fric=1.00 rot=(-0.112, 0.020, -0.177, 0.978)
+[2026-12-02 11:52:03.037] [info] BuildSystem: placed [Gyroscope 2x2x2] op=7 at cell (-7, 0, 0) [welded] rot=(-0.112, 0.020, -0.177, 0.978) gap=0.000m surfN=(0.000, 0.000, 0.000) spawn=(1837781.74, 4908903.94, -1169042.40) seatSpread=-1.000m
+[2026-12-02 11:52:03.037] [info] BuildSystem: weld local=(-7.000, 0.000, 0.000) spawn=(1837781.74, 4908903.94, -1169042.40)
+[2026-12-02 11:52:03.039] [warning] [PHYS-SPAWN] тело создано со смещением 0.069 м от запрошенной позиции (float32-Transform): entity=102
+[2026-12-02 11:52:03.054] [info] BuildSystem: block id=4 bodyId resolved -> 0x00800064
+[2026-12-02 11:52:03.054] [info] [BUILD-SPAWN] op=7 id=0x00800064 entity=102 motion=Kinematic net=0 anchor=false requested=(1837781.737, 4908903.937, -1169042.399) actual=(1837781.737, 4908903.937, -1169042.399) dReq=0.0000 v0=(0.000, 0.000, 0.000) |v0|=0.0000 w0=(0.000, 0.000, 0.000) active=true sleeping=false
+[2026-12-02 11:52:03.054] [info] [BUILD-PLACE] stage=body-ready op=7 net=0 welded=1 anchor=0 actual=(1837781.7369, 4908903.9369, -1169042.3991) actualLocal=(-7.0000, 0.0000, 0.0000) expectedLocal=(-7.0000, 0.0000, 0.0000) localErr=(+0.000000, +0.000000, +0.000000) |localErr|=0.000000м spawnErr=0.000000м anchor=ok
+[2026-12-02 11:52:03.054] [info] [BUILD-NET] stage=body-ready net=0 mode=separate blocks=7 bodies=7 pending=0 mass(computed)=1780.0кг massBodies(computed)=1780.0кг origin(measured)=(1837788.2927, 4908901.4828, -1169042.4002) bodyId=0x00800058 comBodies(computed)=(1837784.8956, 4908902.7760, -1169042.3870) comOffset(computed)=(-3.3970, 1.2932, 0.0132) comNetwork(computed)=(-3.6348, 0.0169, 0.0169) maxLocalDrift(computed)=0.000000м anchor=ok
+[2026-12-02 11:52:03.170] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:03.170] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:03.170] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:03.272] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.19 physPoint=(1837781.01, 4908904.85, -1169042.01) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837780.96, 4908904.71, -1169040.45) radialGap=0.000m
+[2026-12-02 11:52:03.338] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:03.338] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:03.338] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:03.474] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:03.505] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:03.505] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:03.505] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:03.604] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.19 physPoint=(1837781.01, 4908904.85, -1169042.01) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837780.96, 4908904.71, -1169040.45) radialGap=0.000m
+[2026-12-02 11:52:03.670] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:03.670] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:03.670] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:03.837] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:03.837] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:03.837] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:03.937] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.19 physPoint=(1837781.01, 4908904.85, -1169042.01) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837780.96, 4908904.71, -1169040.45) radialGap=0.000m
+[2026-12-02 11:52:03.973] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:04.004] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:04.004] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:04.004] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:04.170] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:04.170] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:04.170] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:04.270] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.19 physPoint=(1837781.01, 4908904.85, -1169042.01) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837780.96, 4908904.71, -1169040.45) radialGap=0.000m
+[2026-12-02 11:52:04.337] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:04.337] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:04.337] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:04.472] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:04.504] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:04.504] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:04.504] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:04.603] [info] [BUILD-GHOST] reason=target-block physHit=true physDist=14.14 physPoint=(1837780.73, 4908904.10, -1169042.71) indexHit=false idxPoint=(0.00, 0.00, 0.00) idxN=(0.000, 0.000, 0.000) cosTilt=0.000 limit=0.574 ghost=(1837779.78, 4908904.43, -1169043.37) radialGap=0.000m
+[2026-12-02 11:52:04.670] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:04.670] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:04.670] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:04.786] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=17.09 physPoint=(1837781.81, 4908902.20, -1169044.88) indexHit=true idxPoint=(1837781.81, 4908902.20, -1169044.88) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837782.44, 4908902.95, -1169045.32) radialGap=0.000m
+[2026-12-02 11:52:04.836] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:04.836] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:04.836] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:04.837] [info] [BUILD-SEAT] plane=triple support=(1, 6, 8) sampled=9/9 plane(A,B,C)=(0.000708, 0.005881, -1.000018) spread=0.013179м devMax=+0.000000166м devMin=-0.000000439м normal=(0.341534, 0.912466, -0.225300)
+[2026-12-02 11:52:04.853] [info] [BUILD-SEAT] plane=triple support=(0, 2, 6) sampled=9/9 plane(A,B,C)=(0.000708, 0.005881, -1.000017) spread=0.013178м devMax=+0.000000076м devMin=-0.000000607м normal=(0.341534, 0.912466, -0.225300)
+[2026-12-02 11:52:04.973] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:05.004] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:05.004] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:05.004] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:05.120] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=20.02 physPoint=(1837782.69, 4908901.19, -1169047.62) indexHit=true idxPoint=(1837782.69, 4908901.19, -1169047.62) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837783.03, 4908902.11, -1169047.85) radialGap=0.000m
+[2026-12-02 11:52:05.170] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:05.170] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:05.170] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:05.337] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:05.337] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:05.337] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:05.453] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=20.02 physPoint=(1837782.69, 4908901.19, -1169047.62) indexHit=true idxPoint=(1837782.69, 4908901.19, -1169047.62) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837783.03, 4908902.11, -1169047.85) radialGap=0.000m
+[2026-12-02 11:52:05.472] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:05.503] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:05.503] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:05.503] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:05.670] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:05.670] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:05.670] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:05.786] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=20.02 physPoint=(1837782.69, 4908901.19, -1169047.62) indexHit=true idxPoint=(1837782.69, 4908901.19, -1169047.62) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837783.03, 4908902.11, -1169047.85) radialGap=0.000m
+[2026-12-02 11:52:05.836] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:05.836] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:05.836] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:05.972] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:06.003] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:06.003] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:06.003] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:06.120] [info] [BUILD-GHOST] reason=normal-ok physHit=true physDist=20.02 physPoint=(1837782.69, 4908901.19, -1169047.62) indexHit=true idxPoint=(1837782.69, 4908901.19, -1169047.62) idxN=(0.342, 0.912, -0.225) cosTilt=1.000 limit=0.574 ghost=(1837783.03, 4908902.11, -1169047.85) radialGap=0.000m
+[2026-12-02 11:52:06.153] [info] Cursor capture toggled by hotkey -> Normal
+[2026-12-02 11:52:06.169] [info] Build input blocked: palette=false pause=false settings=false admin=false worldMap=false mapView=false cursorCaptured=false
+[2026-12-02 11:52:06.169] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:06.169] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:06.169] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:06.336] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:06.336] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:06.336] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:06.473] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:06.503] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:06.503] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:06.503] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:06.669] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:06.669] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:06.669] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:06.836] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:06.836] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:06.836] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:06.972] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:07.003] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:07.003] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:07.003] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:07.169] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:07.169] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:07.169] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:07.336] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:07.336] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:07.336] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:07.471] [info] [TERRAIN_LOD] tiles=418 levels=20 cell=0.50..514.71 m pending=0 edits=0/0
+[2026-12-02 11:52:07.502] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:07.503] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:07.503] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:07.669] [info] BuildSystem: [rot-diag] net=0 block=0 anchor=1 actual=(-0.112, 0.020, -0.177, 0.978) target=(-0.112, 0.020, -0.177, 0.978) angleToTarget=0.00deg localRot=(0.000, 0.000, 0.000, 1.000)
+[2026-12-02 11:52:07.669] [info] BuildSystem: [anchor-diag] net=0 pos=(1837788.29, 4908901.48, -1169042.40) v=(0.000, 0.000, 0.000) |v|=0.000 |w|=0.000
+[2026-12-02 11:52:07.669] [info] BuildSystem: [BUILD-SLEEP] net=0 id=0x00800058 |v|=0.0000 |w|=0.0000 active=false sleeping=true pos=(1837788.29, 4908901.48, -1169042.40)
+[2026-12-02 11:52:07.703] [info] World saved to 'saves\world_10339144481113268887.json' (7 block(s)).
+[2026-12-02 11:52:07.750] [info] [SHUTDOWN] gameplay destroyed.
+[2026-12-02 11:52:07.750] [info] [SHUTDOWN] hud destroyed.
+[2026-12-02 11:52:07.750] [info] [SHUTDOWN] mapLineRenderer destroyed.
+[2026-12-02 11:52:07.750] [info] Local server stopped.
+[2026-12-02 11:52:07.750] [info] [SHUTDOWN] client disconnected.
+[2026-12-02 11:52:07.751] [warning] [TERRAIN-COLLIDER] reset: уничтожено коллайдеров=418 (весь рельеф без физической поверхности до перестроения ближних тайлов)
+[2026-12-02 11:52:07.768] [info] [SHUTDOWN] renderer destroyed.
+[11:52:08] [debug] Процесс завершён с кодом 0
+[11:52:08] [runner] Экземпляр #1 завершился (код 0).
+[11:52:08] [runner] Итог: buildrun cosmic_pathway_game [Release] — OK, время 47s.
+[11:52:08] [runner] Готово (код 0).
