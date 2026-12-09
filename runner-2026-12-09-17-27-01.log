@@ -1,0 +1,132 @@
+﻿[17:27:04] [runner] Архивация логов: 10 шт. (0 МБ) -> E:\projects\cosmic_pathway\logs\archive\runner-logs-2026-12-09-17-27-01.zip
+[17:27:04] [runner] Лаунчер готов. Выберите цель и нажмите "Собрать и запустить".
+[17:27:05] [runner] Действие запущено.
+[17:27:05] [runner] Обнаружение инструментов сборки...
+[17:27:05] [runner] Visual Studio: D:\program\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat
+[17:27:05] [runner] CMake: E:\programm\cmake\bin\cmake.exe
+[17:27:05] [runner] Git: E:\programm\Git\bin\git.exe
+[17:27:07] [runner] Удалено скомпилированных шейдеров (*.bin): 0
+[17:27:07] [runner] Сборка (Release, cosmic_pathway_game)...
+[17:27:07] [debug] PATH дополнен каталогом git: E:\programm\Git\bin
+[17:27:07] [debug] VSLANG=1033 (сообщения компилятора по-английски).
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+[0/2] Re-checking globbed directories...
+[1/3] RESTAT
+E:\projects\cosmic_pathway\build\Windows\release\cosmic_pathway-coreassetc.exe: importing "E:/projects/cosmic_pathway/games/assets/shaders/marker" -> "E:/projects/cosmic_pathway/build/Windows/release/games/include/private/generated/shaders/games/marker"...
+[2/3] processing cosmic_pathway assets in E:/projects/cosmic_pathway/engine/assets/lua...
+E:\projects\cosmic_pathway\build\Windows\release\cosmic_pathway-coreassetc.exe: importing "E:/projects/cosmic_pathway/engine/assets/lua" -> "E:/projects/cosmic_pathway/build/Windows/release/include/private/generated/lua"...
+[17:27:13] [debug] Процесс завершён с кодом 0
+[17:27:13] [runner] Сборка завершена: OK за 5s
+[17:27:13] [runner] Клавиши во время работы: [r] — перезапустить, [q] — завершить приложение.
+[17:27:13] [runner] Приложение запущено (1 экз.): E:\projects\cosmic_pathway\build\Windows\release\games\cosmic_pathway_game.exe
+[2026-12-09 17:27:31.947] [info] UIBatcher::loadShaders: uniforms tex=true color=true
+[2026-12-09 17:27:32.052] [info] UIBatcher::loadShaders: program handle idx=9 valid=true
+[ui-designer] enabled (Shift+F11 to activate)
+[2026-12-09 17:27:32.813] [info] Presentation settings: vsync=true, msaa_x4=true (runtime toggle: F6/F7)
+[2026-12-09 17:27:32.840] [warning] Frame dt spike clamped: rawDt=8.722130s clampedDt=0.250000s clampCount=1
+[2026-12-09 17:27:37.836] [info] [HEARTBEAT] frames=303 window=5.0с fps=60.5 dt avg=0.046с max=8.722с | app update avg=0.0мс max=5.0мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=0 pending=0 retiring=0 update=0.0мс tileBuild=0.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=0м altitude=-1м centerRadius=0м
+[2026-12-09 17:27:42.836] [info] [HEARTBEAT] frames=290 window=5.0с fps=57.8 dt avg=0.017с max=0.033с | app update avg=0.0мс max=0.0мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=0 pending=0 retiring=0 update=0.0мс tileBuild=0.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=0м altitude=-1м centerRadius=0м
+[2026-12-09 17:27:47.851] [info] [HEARTBEAT] frames=300 window=5.0с fps=59.8 dt avg=0.017с max=0.033с | app update avg=0.0мс max=0.0мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=0 pending=0 retiring=0 update=0.0мс tileBuild=0.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=0м altitude=-1м centerRadius=0м
+[2026-12-09 17:27:52.867] [info] [HEARTBEAT] frames=301 window=5.0с fps=60.0 dt avg=0.017с max=0.017с | app update avg=0.0мс max=0.0мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=0 pending=0 retiring=0 update=0.0мс tileBuild=0.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=0м altitude=-1м centerRadius=0м
+[2026-12-09 17:27:57.882] [info] [HEARTBEAT] frames=301 window=5.0с fps=60.0 dt avg=0.017с max=0.017с | app update avg=0.0мс max=0.0мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=0 pending=0 retiring=0 update=0.0мс tileBuild=0.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=0м altitude=-1м centerRadius=0м
+[2026-12-09 17:28:02.897] [info] [HEARTBEAT] frames=299 window=5.0с fps=59.6 dt avg=0.017с max=0.033с | app update avg=0.0мс max=0.0мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=0 pending=0 retiring=0 update=0.0мс tileBuild=0.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=0м altitude=-1м centerRadius=0м
+[2026-12-09 17:28:07.912] [info] [HEARTBEAT] frames=301 window=5.0с fps=60.0 dt avg=0.017с max=0.022с | app update avg=0.0мс max=0.1мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=0 pending=0 retiring=0 update=0.0мс tileBuild=0.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=0м altitude=-1м centerRadius=0м
+[2026-12-09 17:28:12.927] [info] [HEARTBEAT] frames=229 window=5.0с fps=45.7 dt avg=0.022с max=1.063с | app update avg=0.0мс max=0.0мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=0 pending=0 retiring=0 update=0.0мс tileBuild=0.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=0м altitude=-1м centerRadius=0м
+[2026-12-09 17:28:17.331] [info] Spawn on life-suitable planet 'SYS-9883076980253059829 h' (ESI=0.96, atmosphere=true, habitable=false)
+[2026-12-09 17:28:17.396] [info] Spawn position: planet=SYS-9883076980253059829 h, surfaceRadius=6.829e+06 m, direction=(-0.363, 0.930, -0.064), position=(8.784e+10, 6.349e+06, -8.641e+10)
+[2026-12-09 17:28:17.396] [info] Procedural world generated via celestial: 8 planets, star=SYS-9883076980253059829
+[2026-12-09 17:28:17.396] [info] Spawn planet: name=SYS-9883076980253059829 h, bodyIndex=7, position=(8.784e+10, 0.000e+00, -8.641e+10)
+[2026-12-09 17:28:17.396] [info] Primary moon: name=Moon, bodyIndex=9, position=(8.795e+10, 0.000e+00, -8.620e+10)
+[2026-12-09 17:28:17.396] [info] Spawn position: planet=SYS-9883076980253059829 h, surfaceRadius=6.829e+06 m, direction=(-0.363, 0.930, -0.064), position=(-2.477e+06, 6.349e+06, -4.382e+05)
+[2026-12-09 17:28:17.469] [info] [PHYS-SETTINGS] penetrationSlop=0.050 velocitySteps=20 positionSteps=4 baumgarte=0.10
+[2026-12-09 17:28:17.469] [info] [DIAG-CONFIG] COSMIC_PATHWAY_DIAG='(не задана)' parsed: first-contact=0 contacts=0 triangles=0 hull=0 gravity-fields=0 steps=0 terrain=0 build=0 no-reduction=0
+[2026-12-09 17:28:17.483] [info] GameRenderer programs: planet idx=10 valid=true, atmosphere idx=11 valid=true, star idx=13 valid=true, player idx=14 valid=true, voxel idx=15 valid=true, grass idx=16 valid=true
+[2026-12-09 17:28:17.578] [info] PlayerAnimator: loading animation clips from 2 roots...
+[2026-12-09 17:28:17.633] [info] PlayerAnimator: importing clip 'E:/projects/cosmic_pathway\games/assets/animations/player\Idle/M_Neutral_Stand_Idle_Loop.FBX'...
+[2026-12-09 17:28:18.228] [info] PlayerAnimator: clip 'E:/projects/cosmic_pathway\games/assets/animations/player\Idle/M_Neutral_Stand_Idle_Loop.FBX' imported.
+[2026-12-09 17:28:18.683] [info] PlayerAnimator: 5 clips, 90 skeleton nodes loaded.
+[2026-12-09 17:28:18.683] [info] PlayerAnimator: root correction computed.
+[2026-12-09 17:28:18.798] [info] PlayerAnimator mannequin built: 20 segments, 840 vertices, 4800 indices, bindHeight=1.626
+[2026-12-09 17:28:18.806] [info] PlayerAnimator: output geometry built (mannequin).
+[2026-12-09 17:28:18.806] [info] PlayerAnimator initialized: PlayerAnimator{mode=mannequin, bones=90, clips=5 [M_Neutral_Stand_Idle_Loop 10s] [M_Neutral_Walk_Loop_F 4s] [M_Neutral_Walk_Loop_B 4.03333s] [M_Neutral_Sprint_Loop_F 2s] [M_Neutral_Jump_Loop_Fall 3.33333s], vertices=840, indices=4800}
+[2026-12-09 17:28:18.806] [info] setupPlayer: player animation loaded.
+[2026-12-09 17:28:18.815] [info] Local server started on port 7777 (open=no)
+[2026-12-09 17:28:18.815] [info] Discovery responder listening on UDP port 41234.
+[2026-12-09 17:28:18.815] [info] World loaded from 'saves\world_9883076980253059829.json'.
+[2026-12-09 17:28:19.649] [info] Loaded voxel planet texture sets: rock='E:/projects/cosmic_pathway\games/assets/textures/planets\rock/rock-color.png', grass='E:/projects/cosmic_pathway\games/assets/textures/planets\grass/grass-color.png'.
+[2026-12-09 17:28:19.649] [info] Voxel textures valid: ground_albedo=true ground_normal=true ground_rough=true grass_albedo=true grass_normal=true grass_rough=true
+[2026-12-09 17:28:19.670] [warning] [TERRAIN-COLLIDER] reset: уничтожено коллайдеров=0 (весь рельеф без физической поверхности до перестроения ближних тайлов)
+[2026-12-09 17:28:19.699] [info] Planet render state: visible=true, voxelActive=true, renderedVoxelChunks=1, voxelCollisionTris=2048, sphereFallback=false, altitude=13468.09m, camDistance=6828581.52m, viewDotToPlanet=0.9297
+[2026-12-09 17:28:19.700] [info] Player render state: visible=true, fpv=false, position=(-2476849.132, 6348438.234, -438119.736)
+[2026-12-09 17:28:19.710] [info] [HEARTBEAT] frames=250 window=6.8с fps=36.9 dt avg=0.017с max=0.018с | app update avg=7.0мс max=1738.9мс | gameplay avg=0.0мс max=0.0мс | terrain tiles=1 pending=393 retiring=0 update=50.3мс tileBuild=18.8мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=6828572м altitude=2896м centerRadius=6828572м
+[2026-12-09 17:28:19.711] [info] Build input blocked: palette=false pause=false settings=false admin=false worldMap=false mapView=false cursorCaptured=false
+[2026-12-09 17:28:19.754] [info] Precision budget: regime=surface, altitude=1671.83m speed=0.00m/s clipNear=[1.000e-01,2.000e+07] clipFar=[5.000e+04,2.500e+11] clipUltra=[1.000e+09,1.000e+13] maxSimDt=0.0083s lodScale=0.75 shadowScale=0.75 shadowCascades=[1.35,4.50] blend=0.22 rebasePos=5.000e+05 rebaseVel=3.500e+02
+[2026-12-09 17:28:19.778] [info] [BUILD-WELD-SAVE] operation=import blocks=14 welds=0 restored=0 skipped=0 legacyBlocks=0 maxInstanceId=23 maxWeldId=0
+[2026-12-09 17:28:19.778] [info] BuildSystem: imported 14 block(s) in 3 network(s) (snapshot had 3 network(s))
+[2026-12-09 17:28:19.778] [info] [GRAVITY-MODE] COSMIC_PATHWAY_GRAVITY=(не задана) → dynamic-тела используют СУММАРНУЮ гравитацию (тест A)
+[2026-12-09 17:28:19.795] [warning] [PHYS-SPAWN] тело создано в ТОЧНОЙ позиции (double); float32-Transform отличается на 0.244 м — источником истины служит double-позиция, Transform округлён до float32: entity=19
+[2026-12-09 17:28:19.795] [warning] [PHYS-SPAWN] тело создано в ТОЧНОЙ позиции (double); float32-Transform отличается на 0.244 м — источником истины служит double-позиция, Transform округлён до float32: entity=18
+[2026-12-09 17:28:19.795] [warning] [PHYS-SPAWN] тело создано в ТОЧНОЙ позиции (double); float32-Transform отличается на 0.244 м — источником истины служит double-позиция, Transform округлён до float32: entity=17
+[2026-12-09 17:28:19.803] [warning] [PHYS-SPAWN] капсула создана в ТОЧНОЙ позиции (double); float32-Transform отличается на 1065.844 м — Transform не является источником истины для капсулы и мог устареть (при восстановлении мира позиция меняется, а Transform обновляется позже)
+[2026-12-09 17:28:19.810] [info] World loaded: 0 terrain edit(s), 0 column(s) restored (тайлы рельефа не перестраивались).
+[2026-12-09 17:28:19.810] [info] BuildSystem: toolbar restored (activeSlot=0, filled=5 of 9)
+[2026-12-09 17:28:19.859] [info] Grass field ready: 1343 blades, radius 15.0 m, cell 0.55 m. Voxel mesh ground: material=Turf, normal=(-0.360,0.931,-0.059), altitude under camera 11.82 m, analytic radius offset 0.00 m.
+[2026-12-09 17:28:19.938] [info] Build input unblocked
+[2026-12-09 17:28:20.562] [info] [TERRAIN_LOD] tiles=53 levels=20 cell=0.64..1.28 m pending=353 edits=0/0 built=1 retiring=0 update=8.4мс tileBuild=8.1мс maxTileBuild=18.8мс
+[2026-12-09 17:28:21.109] [info] [TERRAIN_LOD] tiles=107 levels=20 cell=0.64..2.56 m pending=299 edits=0/0 built=2 retiring=0 update=14.4мс tileBuild=7.4мс maxTileBuild=18.8мс
+[2026-12-09 17:28:21.563] [info] [TERRAIN_LOD] tiles=167 levels=20 cell=0.64..10.23 m pending=239 edits=0/0 built=2 retiring=0 update=16.5мс tileBuild=11.1мс maxTileBuild=18.8мс
+[2026-12-09 17:28:22.055] [info] [TERRAIN_LOD] tiles=226 levels=20 cell=0.64..20.45 m pending=180 edits=0/0 built=2 retiring=0 update=9.6мс tileBuild=4.7мс maxTileBuild=18.8мс
+[2026-12-09 17:28:22.557] [info] [TERRAIN_LOD] tiles=286 levels=20 cell=0.64..81.80 m pending=120 edits=0/0 built=2 retiring=0 update=10.0мс tileBuild=4.8мс maxTileBuild=18.8мс
+[2026-12-09 17:28:23.056] [info] [TERRAIN_LOD] tiles=345 levels=20 cell=0.64..327.20 m pending=61 edits=0/0 built=2 retiring=0 update=10.5мс tileBuild=4.8мс maxTileBuild=18.8мс
+[2026-12-09 17:28:23.554] [info] [TERRAIN_LOD] tiles=401 levels=20 cell=0.64..654.40 m pending=5 edits=0/0 built=2 retiring=0 update=9.2мс tileBuild=4.8мс maxTileBuild=18.8мс
+[2026-12-09 17:28:24.046] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.2мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:24.545] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:24.725] [info] [HEARTBEAT] frames=296 window=5.0с fps=59.0 dt avg=0.026с max=2.301с | app update avg=2.9мс max=68.2мс | gameplay avg=2.8мс max=48.2мс | terrain tiles=406 pending=0 retiring=0 update=0.3мс tileBuild=5.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=6828268м altitude=2592м centerRadius=6826146м
+[2026-12-09 17:28:25.045] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:25.211] [info] Build input blocked: palette=false pause=true settings=false admin=false worldMap=false mapView=false cursorCaptured=true
+[2026-12-09 17:28:25.211] [info] Cursor -> Normal (blocking UI opened)
+[2026-12-09 17:28:25.543] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:26.042] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:26.592] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:27.142] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:27.726] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:28.241] [info] Manual surface restore: player moved -648.7 m to the surface (bottom gap was -648.7 m).
+[2026-12-09 17:28:28.343] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:28.842] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:29.191] [info] Cursor -> Disabled (blocking UI closed)
+[2026-12-09 17:28:29.208] [info] Build input unblocked
+[2026-12-09 17:28:29.343] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:29.740] [info] [HEARTBEAT] frames=290 window=5.0с fps=57.8 dt avg=0.017с max=0.033с | app update avg=1.1мс max=3.3мс | gameplay avg=1.1мс max=3.2мс | terrain tiles=406 pending=0 retiring=0 update=0.2мс tileBuild=5.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=6828570м altitude=2894м centerRadius=6826448м
+[2026-12-09 17:28:29.910] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:30.410] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:30.910] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:31.410] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:31.909] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.2мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:32.410] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:32.909] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:33.409] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.2мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:33.909] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.4мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:34.409] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:34.755] [info] [HEARTBEAT] frames=301 window=5.0с fps=60.0 dt avg=0.017с max=0.033с | app update avg=2.7мс max=5.0мс | gameplay avg=2.7мс max=5.0мс | terrain tiles=406 pending=0 retiring=0 update=0.3мс tileBuild=5.0мс | gravity anomalies=0 first=0.0 max=0.0 | player localRadius=6828570м altitude=2894м centerRadius=6826448м
+[2026-12-09 17:28:34.909] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:35.408] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:35.474] [info] Build input blocked: palette=false pause=true settings=false admin=false worldMap=false mapView=false cursorCaptured=true
+[2026-12-09 17:28:35.474] [info] Cursor -> Normal (blocking UI opened)
+[2026-12-09 17:28:35.906] [info] [TERRAIN_LOD] tiles=406 levels=20 cell=0.64..654.40 m pending=0 edits=0/0 built=0 retiring=0 update=0.3мс tileBuild=5.0мс maxTileBuild=18.8мс
+[2026-12-09 17:28:36.355] [info] [BUILD-WELD-SAVE] operation=export blocks=14 welds=0 invalid=0
+[2026-12-09 17:28:36.357] [info] World saved to 'saves\world_9883076980253059829.json' (14 block(s)).
+[2026-12-09 17:28:36.423] [info] [SHUTDOWN] gameplay destroyed.
+[2026-12-09 17:28:36.423] [info] [SHUTDOWN] hud destroyed.
+[2026-12-09 17:28:36.423] [info] [SHUTDOWN] mapLineRenderer destroyed.
+[2026-12-09 17:28:36.423] [info] Local server stopped.
+[2026-12-09 17:28:36.423] [info] [SHUTDOWN] client disconnected.
+[2026-12-09 17:28:36.425] [warning] [TERRAIN-COLLIDER] reset: уничтожено коллайдеров=406 (весь рельеф без физической поверхности до перестроения ближних тайлов)
+[2026-12-09 17:28:36.436] [info] [SHUTDOWN] renderer destroyed.
+[17:28:38] [debug] Процесс завершён с кодом 0
+[17:28:38] [runner] Экземпляр #1 завершился (код 0).
+[17:28:38] [runner] Итог: buildrun cosmic_pathway_game [Release] — OK, время 1m 33s.
+[17:28:38] [runner] Готово (код 0).
