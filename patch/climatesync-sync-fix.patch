@@ -1,0 +1,1370 @@
+diff -ruN a/README.md b/README.md
+--- a/README.md	2027-01-02 22:06:53.266655787 +0800
++++ b/README.md	2027-01-02 22:06:53.269655785 +0800
+@@ -23,3 +23,39 @@
+ ==========
+ Community Documentation: https://docs.neoforged.net/  
+ NeoForged Discord: https://discord.neoforged.net/
++
++ClimateSync configuration notes
++=======
++
++ClimateSync is the compatibility bridge that lets Create: Atmospherics, Cold Sweat and Create:
++Twistermill use Earth Platform's geographic climate in `earthplatform:cubic`.
++
++Seasonal and daily temperature (`[temperature]`)
++------------
++* `seasonCurve = "auto"` now prefers Earth Platform's own geographic seasonal curve
++  (`earth_platform`): the amplitude is the CHELSA warmest-quarter surplus of the player's
++  location, the sign flips on the southern hemisphere and the phase follows the Serene
++  Seasons calendar. `cold_sweat` keeps Cold Sweat's temperate ranges, `climatesync` the
++  configurable sinusoidal curve.
++* `diurnal.source = "earth_platform"` sizes the day/night swing from the climatological
++  humidity of the location (Earth Platform's `0.28` humid .. `0.45` arid range). `biome`
++  restores the vanilla-biome precipitation flag, which in cubic is a coarse climate-zone
++  mapping and made the temperature jump at biome borders.
++
++Cold Sweat (`[cold_sweat]`)
++------------
++* `spatialSamples = 1` makes the Cold Sweat WORLD temperature the snapshot at the entity's own
++  position, so the HUD agrees with the Create: Atmospherics thermometer next to the player.
++  `49` restores Cold Sweat's +/-30 block grid.
++
++Wind (`[wind]`)
++------------
++* `provider = "project_atmosphere"` is the geographic forecast (prevailing wind of the latitude
++  belt, refreshed once per in-game day, ClimateSync height and terrain factors).
++* `provider = "climatesync_local"` uses Create: Atmospherics' live wind field (the Simple
++  Clouds drift in this pack) with the ClimateSync terrain model, so the wind follows the
++  visible weather.
++
++Clients receive the server snapshot every `sync.intervalTicks` ticks; the Create:
++Atmospherics wind and temperature hooks use it on the client too, so the anemometer and
++wind vane readouts match the server-side climate sensor and Create: Twistermill.
+diff -ruN a/gradle.properties b/gradle.properties
+--- a/gradle.properties	2027-01-02 22:06:53.264655789 +0800
++++ b/gradle.properties	2027-01-02 22:06:53.269655785 +0800
+@@ -32,7 +32,7 @@
+ # The license of the mod. Review your options at https://choosealicense.com/. All Rights Reserved is the default.
+ mod_license=All Rights Reserved
+ # The mod version. See https://semver.org/
+-mod_version=1.0.0
++mod_version=1.0.1
+ # The group ID for the mod. It is only important when publishing as an artifact to a Maven repository.
+ # This should match the base package used for the mod sources.
+ # See https://maven.apache.org/guides/mini/guide-naming-conventions.html
+diff -ruN a/src/main/java/com/climatesync/ClimateSyncConfig.java b/src/main/java/com/climatesync/ClimateSyncConfig.java
+--- a/src/main/java/com/climatesync/ClimateSyncConfig.java	2027-01-02 22:06:53.264655789 +0800
++++ b/src/main/java/com/climatesync/ClimateSyncConfig.java	2027-01-02 22:06:53.267655786 +0800
+@@ -54,9 +54,11 @@
+     public static final ModConfigSpec.DoubleValue TEMPERATURE_SEASONAL_FALLBACK_AMPLITUDE_C;
+     public static final ModConfigSpec.DoubleValue TEMPERATURE_SEASONAL_TROPICAL_SCALE;
+     public static final ModConfigSpec.BooleanValue TEMPERATURE_DIURNAL_ENABLED;
++    public static final ModConfigSpec.ConfigValue<String> TEMPERATURE_DIURNAL_SOURCE;
+ 
+     // cold sweat
+     public static final ModConfigSpec.BooleanValue COLD_SWEAT_USE_CLIMATESYNC_WORLD_TEMPERATURE;
++    public static final ModConfigSpec.IntValue COLD_SWEAT_SPATIAL_SAMPLES;
+ 
+     // simple clouds
+     public static final ModConfigSpec.BooleanValue SIMPLE_CLOUDS_RESPECT_EXTERNAL_CONTROL;
+@@ -189,8 +191,12 @@
+                 .comment("Seasonal calendar source: 'serene_seasons' (single Serene Seasons calendar) or 'disabled'.")
+                 .defineInList("seasonSource", "serene_seasons", Arrays.asList("serene_seasons", "disabled"));
+         TEMPERATURE_SEASON_CURVE = builder
+-                .comment("Seasonal temperature curve source: 'auto' (Cold Sweat ranges when installed, else ClimateSync), 'cold_sweat' or 'climatesync'.")
+-                .defineInList("seasonCurve", "auto", Arrays.asList("auto", "cold_sweat", "climatesync"));
++                .comment("Seasonal temperature curve source:",
++                        "'earth_platform': the geographic curve of Earth Platform (CHELSA warmest quarter, hemisphere-aware, follows the Serene Seasons calendar),",
++                        "'cold_sweat': Cold Sweat's configured season ranges (temperate curve, no hemisphere),",
++                        "'climatesync': ClimateSync's own sinusoidal curve (seasonal.fallbackAmplitudeC),",
++                        "'auto': 'earth_platform' when Earth Platform provides the geography of the column, else 'cold_sweat' when Cold Sweat is installed, else 'climatesync'.")
++                .defineInList("seasonCurve", "auto", Arrays.asList("auto", "earth_platform", "cold_sweat", "climatesync"));
+         TEMPERATURE_SEASONAL_FALLBACK_AMPLITUDE_C = builder
+                 .comment("Amplitude in Celsius of ClimateSync's own sinusoidal seasonal curve when Cold Sweat is absent.",
+                         "Default 0.0: no invented seasonal offset unless the user configures one.")
+@@ -202,12 +208,21 @@
+         TEMPERATURE_DIURNAL_ENABLED = builder
+                 .comment("Include the Earth Platform diurnal swing in the unified snapshot.")
+                 .define("diurnal.enabled", true);
++        TEMPERATURE_DIURNAL_SOURCE = builder
++                .comment("What decides the size of the day/night swing (0.28 humid .. 0.45 arid Minecraft units, Earth Platform's range):",
++                        "'earth_platform': the climatological humidity of the player's Earth location (smooth, continuous),",
++                        "'biome': the precipitation flag of the vanilla biome at the position (Earth Platform's original Cold Sweat rule; in cubic the biome is a coarse climate-zone mapping and can change between neighbouring blocks).")
++                .defineInList("diurnal.source", "earth_platform", Arrays.asList("earth_platform", "biome"));
+         builder.pop();
+ 
+         builder.push("cold_sweat");
+         COLD_SWEAT_USE_CLIMATESYNC_WORLD_TEMPERATURE = builder
+                 .comment("Supply Cold Sweat's WORLD external temperature from ClimateSync in earthplatform:cubic.")
+                 .define("useClimateSyncWorldTemperature", true);
++        COLD_SWEAT_SPATIAL_SAMPLES = builder
++                .comment("Number of sample positions averaged for Cold Sweat's WORLD temperature (1 = the entity's own position, 49 = Cold Sweat's player grid of +/-30 blocks).",
++                        "1 makes the Cold Sweat HUD agree with the Create: Atmospherics thermometer at the same spot; the Earth Platform climate is already spatially smooth, so the grid only blurs local shelter (under a roof / canopy) and the weather terms.")
++                .defineInRange("spatialSamples", 1, 1, 49);
+         builder.pop();
+ 
+         builder.push("simpleclouds");
+@@ -329,6 +344,16 @@
+         return bool(TEMPERATURE_DIURNAL_ENABLED, true);
+     }
+ 
++    /** @return {@code true} when the day/night swing is taken from the geographic humidity instead of the vanilla biome */
++    public static boolean diurnalFromEarthPlatform() {
++        return !"biome".equalsIgnoreCase(text(TEMPERATURE_DIURNAL_SOURCE, "earth_platform"));
++    }
++
++    /** @return number of positions averaged for Cold Sweat's WORLD temperature (1 = entity position) */
++    public static int coldSweatSpatialSamples() {
++        return integer(COLD_SWEAT_SPATIAL_SAMPLES, 1);
++    }
++
+     public static boolean useClimateSyncWorldTemperature() {
+         return coldSweatEnabled() && bool(COLD_SWEAT_USE_CLIMATESYNC_WORLD_TEMPERATURE, true);
+     }
+diff -ruN a/src/main/java/com/climatesync/atmosphere/AtmosphereEngine.java b/src/main/java/com/climatesync/atmosphere/AtmosphereEngine.java
+--- a/src/main/java/com/climatesync/atmosphere/AtmosphereEngine.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/atmosphere/AtmosphereEngine.java	2027-01-02 22:06:53.267655786 +0800
+@@ -305,17 +305,41 @@
+         }
+     }
+ 
++    /**
++     * Diurnal swing in Minecraft temperature units at a position ({@code 0.28} humid ..
++     * {@code 0.45} arid, Earth Platform's Cold Sweat range). With
++     * {@code temperature.diurnal.source = earth_platform} (default) the swing follows the
++     * climatological humidity of the column, so it is continuous over Earth Platform's
++     * climate zones; with {@code biome} it follows the vanilla biome's precipitation flag as
++     * Earth Platform's own Cold Sweat compat does.
++     */
++    public static double diurnalSwingMc(Level level, BlockPos pos, GeoClimateSample geo) {
++        if (ClimateSyncConfig.diurnalFromEarthPlatform()) {
++            GeoClimateSample sample = geo != null ? geo : EarthPlatformBridge.geoClimateCached(level, pos.getX(), pos.getY(), pos.getZ());
++            if (sample != null) {
++                return EarthPlatformBridge.diurnalSwingMc(sample.typicalHumidity());
++            }
++        }
++        return precipitationFlag(level, pos) ? 0.28 : 0.45;
++    }
++
+     /** Diurnal swing in Celsius at a position; {@code 0} when disabled. */
+-    public static double diurnalDeltaC(Level level, BlockPos pos, double celsius) {
++    public static double diurnalDeltaC(Level level, BlockPos pos, double celsius, GeoClimateSample geo) {
+         if (!ClimateSyncConfig.diurnalEnabled() || !Double.isFinite(celsius)) {
+             return 0.0;
+         }
+-        return EarthPlatformBridge.diurnalDeltaC(celsius, level.getDayTime(), precipitationFlag(level, pos));
++        double swing = diurnalSwingMc(level, pos, geo);
++        return EarthPlatformBridge.diurnalDeltaC(celsius, level.getDayTime(), swing);
++    }
++
++    /** Legacy variant without a cached geography sample. */
++    public static double diurnalDeltaC(Level level, BlockPos pos, double celsius) {
++        return diurnalDeltaC(level, pos, celsius, null);
+     }
+ 
+     /**
+-     * Diurnal swing with an explicit precipitation flag (used by the Cold Sweat spatial
+-     * average, which keeps the canonical central wet/dry reference for every sample).
++     * Diurnal swing with an explicit precipitation flag (Earth Platform's original Cold Sweat
++     * rule; used by diagnostics and the biome-based source).
+      */
+     public static double diurnalDeltaC(Level level, double celsius, boolean wet) {
+         if (level == null || !ClimateSyncConfig.diurnalEnabled() || !Double.isFinite(celsius)) {
+@@ -335,23 +359,29 @@
+         if (!Double.isFinite(celsius)) {
+             return Double.NaN;
+         }
+-        double diurnal = diurnalDeltaC(level, pos, celsius);
+-        double season = withSeason ? seasonalDeltaC(level, pos) : 0.0;
++        GeoClimateSample geo = EarthPlatformBridge.geoClimateCached(level, pos.getX(), pos.getY(), pos.getZ());
++        double diurnal = diurnalDeltaC(level, pos, celsius, geo);
++        double season = withSeason ? seasonalDeltaC(level, pos, geo) : 0.0;
+         return celsius + diurnal + season;
+     }
+ 
+     /** Seasonal offset in Celsius at a position from the single season provider; {@code 0} when unavailable. */
+-    public static double seasonalDeltaC(Level level, BlockPos pos) {
++    public static double seasonalDeltaC(Level level, BlockPos pos, GeoClimateSample geo) {
+         if (level == null || pos == null || !ClimateSyncConfig.sereneSeasonsEnabled() || !CompatState.hasSereneSeasons()) {
+             return 0.0;
+         }
+         try {
+-            return SeasonBridge.seasonalDeltaC(level, pos);
++            return SeasonBridge.seasonalDeltaC(level, pos, geo);
+         } catch (Throwable ignored) {
+             return 0.0;
+         }
+     }
+ 
++    /** Legacy variant without a cached geography sample. */
++    public static double seasonalDeltaC(Level level, BlockPos pos) {
++        return seasonalDeltaC(level, pos, null);
++    }
++
+     /** Seasonal offset for a level (shared spawn position); diagnostics/legacy callers. */
+     public static double seasonalDeltaC(Level level) {
+         if (level == null) {
+@@ -381,13 +411,13 @@
+         if (!Double.isFinite(celsius)) {
+             return null;
+         }
+-        double diurnal = diurnalDeltaC(level, pos, celsius);
+-        double season = seasonalDeltaC(level, pos);
++        GeoClimateSample geo = EarthPlatformBridge.geoClimate(level, pos.getX(), pos.getY(), pos.getZ());
++        double diurnal = diurnalDeltaC(level, pos, celsius, geo);
++        double season = seasonalDeltaC(level, pos, geo);
+         double weatherDelta = CompatState.hasAtmospherics() && ClimateSyncConfig.atmosphericsEnabled()
+                 ? AtmosphericsBridge.weatherDeltaC(level, x, y, z)
+                 : 0.0;
+ 
+-        GeoClimateSample geo = EarthPlatformBridge.geoClimate(level, pos.getX(), pos.getY(), pos.getZ());
+         double latitude = geo.latitude();
+         double longitude = geo.longitude();
+         double elevation = geo.terrainElevationMeters();
+@@ -402,8 +432,8 @@
+         boolean seasonalTropical = false;
+         if (CompatState.hasSereneSeasons() && ClimateSyncConfig.sereneSeasonsEnabled()) {
+             try {
+-                seasonCurveSource = SeasonBridge.curveSource(level, pos);
+-                seasonalTropical = SeasonBridge.isTropical(level, pos);
++                seasonCurveSource = SeasonBridge.curveSource(level, pos, geo);
++                seasonalTropical = SeasonBridge.isTropical(level, pos, geo);
+             } catch (Throwable ignored) {
+                 seasonCurveSource = "none";
+             }
+@@ -611,7 +641,7 @@
+                     if (!Float.isFinite(sampleCelsius)) {
+                         sampleCelsius = (float) celsius;
+                     }
+-                    boolean wet = precipitationFlag(level, sp);
++                    double sampleSwingMc = diurnalSwingMc(level, sp, sampleGeo);
+                     float[][] week = new float[7][2];
+                     long dayBase = level.getDayTime() - (level.getDayTime() % 24000L);
+                     for (int day = 0; day < 7; day++) {
+@@ -620,7 +650,7 @@
+                         for (float tick : PA_SAMPLE_TICKS) {
+                             long sampleTime = dayBase + day * 24000L + (long) tick;
+                             double swing = ClimateSyncConfig.diurnalEnabled()
+-                                    ? EarthPlatformBridge.diurnalDeltaC(sampleCelsius, sampleTime, wet)
++                                    ? EarthPlatformBridge.diurnalDeltaC(sampleCelsius, sampleTime, sampleSwingMc)
+                                     : 0.0;
+                             float value = (float) (sampleCelsius + swing + season);
+                             min = Math.min(min, value);
+@@ -999,6 +1029,11 @@
+     public static void clearAll() {
+         SNAPSHOTS.clear();
+         REGION_WIND.clear();
++        try {
++            EarthPlatformBridge.clearGeoCache();
++        } catch (Throwable ignored) {
++            // bridge not initialized yet
++        }
+         if (CompatState.hasProjectAtmosphere()) {
+             try {
+                 ProjectAtmosphereBridge.clearCache();
+diff -ruN a/src/main/java/com/climatesync/atmosphere/GeoClimateSample.java b/src/main/java/com/climatesync/atmosphere/GeoClimateSample.java
+--- a/src/main/java/com/climatesync/atmosphere/GeoClimateSample.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/atmosphere/GeoClimateSample.java	2027-01-02 22:06:53.267655786 +0800
+@@ -20,6 +20,8 @@
+  * @param terrainElevationMeters EP rough terrain elevation in metres (NOT a block Y)
+  * @param surfaceY local surface block Y (EP height top, or {@code Integer.MIN_VALUE} if unknown)
+  * @param chelsaMeanTemperatureC CHELSA climate-normal mean temperature in Celsius
++ * @param chelsaWarmestQuarterC CHELSA climate-normal mean temperature of the warmest quarter in Celsius
++ *                               (lapse-rate adjusted like the mean), {@code NaN} when unknown
+  * @param chelsaPrecipitationMm CHELSA climate-normal annual precipitation in mm/year
+  * @param koppen CHELSA Koppen code (see {@code ClimateSource}, 0 = no data)
+  * @param typicalHumidity estimated typical relative humidity in {@code 0..1}
+@@ -35,6 +37,7 @@
+         double terrainElevationMeters,
+         int surfaceY,
+         double chelsaMeanTemperatureC,
++        double chelsaWarmestQuarterC,
+         double chelsaPrecipitationMm,
+         int koppen,
+         double typicalHumidity,
+@@ -52,6 +55,7 @@
+         longitude = clamp(finite(longitude, 0.0), -180.0, 180.0);
+         terrainElevationMeters = finite(terrainElevationMeters, 0.0);
+         chelsaMeanTemperatureC = finite(chelsaMeanTemperatureC, 0.0);
++        chelsaWarmestQuarterC = Double.isFinite(chelsaWarmestQuarterC) ? chelsaWarmestQuarterC : Double.NaN;
+         chelsaPrecipitationMm = Math.max(0.0, finite(chelsaPrecipitationMm, 0.0));
+         koppen = Math.max(0, koppen);
+         typicalHumidity = clamp(finite(typicalHumidity, 0.5), 0.0, 1.0);
+@@ -61,6 +65,18 @@
+         confidence = clamp(finite(confidence, 0.0), 0.0, 1.0);
+     }
+ 
++    /**
++     * Amplitude in Celsius of the geographic seasonal temperature curve (Earth Platform's own
++     * formula: the warmest-quarter surplus scaled by 1.15, minimum 1.5 C). Falls back to Earth
++     * Platform's latitude-only estimate when the CHELSA warmest quarter is unknown.
++     */
++    public double seasonalAmplitudeC() {
++        if (Double.isFinite(chelsaWarmestQuarterC) && hasChelsaNormal()) {
++            return Math.max(1.5, (chelsaWarmestQuarterC - chelsaMeanTemperatureC) * 1.15);
++        }
++        return clamp(2.0 + 0.25 * Math.max(0.0, Math.abs(latitude) - 10.0), 2.0, 14.0);
++    }
++
+     /** @return {@code true} when real CHELSA climate normals were available for this column */
+     public boolean hasChelsaNormal() {
+         return ORIGIN_CHELSA.equals(origin);
+diff -ruN a/src/main/java/com/climatesync/client/ClientAtmosphereCache.java b/src/main/java/com/climatesync/client/ClientAtmosphereCache.java
+--- a/src/main/java/com/climatesync/client/ClientAtmosphereCache.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/client/ClientAtmosphereCache.java	2027-01-02 22:06:53.268655785 +0800
+@@ -1,5 +1,6 @@
+ package com.climatesync.client;
+ 
++import com.climatesync.ClimateSyncConfig;
+ import com.climatesync.atmosphere.AtmosphereSnapshot;
+ import com.climatesync.atmosphere.ProviderStatus;
+ import com.climatesync.atmosphere.WeatherSource;
+@@ -11,7 +12,11 @@
+  * Client-side cache of server-synchronized atmosphere snapshots.
+  * <p>
+  * The client never queries the Earth Platform server API; it only stores snapshots sent by
+- * {@code AtmosphereSync} for display/diagnostics.
++ * {@code AtmosphereSync}. The Create: Atmospherics mixins use the latest snapshot of the
++ * dimension (sampled by the server at the player's position every {@code sync.intervalTicks})
++ * to give the client the same wind and air temperature as the server, so client-side consumers
++ * such as the anemometer or wind vane readouts agree with the server-side climate sensor and
++ * with Create: Twistermill.
+  */
+ public final class ClientAtmosphereCache {
+     private static final Map<String, AtmosphereSnapshot> LATEST = new ConcurrentHashMap<>();
+@@ -38,6 +43,31 @@
+         return lastReceived;
+     }
+ 
++    /**
++     * Maximum age in game ticks up to which a synced snapshot may replace Create:
++     * Atmospherics' own values on the client: three sync intervals (network jitter), the
++     * server-side cell TTL and a fixed margin.
++     */
++    public static long maxAgeTicks() {
++        int ttl = Math.max(ClimateSyncConfig.weatherCacheTtlTicks(), ClimateSyncConfig.windCacheTtlTicks());
++        return ClimateSyncConfig.syncIntervalTicks() * 3L + ttl + 40L;
++    }
++
++    /**
++     * @param dimension dimension id, or {@code null} for the most recently received snapshot
++     * @param nowTick   the client level's current game tick
++     * @return the snapshot for this dimension when it is not older than {@link #maxAgeTicks()},
++     *         otherwise {@code null}
++     */
++    public static AtmosphereSnapshot fresh(String dimension, long nowTick) {
++        AtmosphereSnapshot snapshot = dimension == null ? lastReceived : LATEST.get(dimension);
++        if (snapshot == null) {
++            return null;
++        }
++        long age = nowTick - snapshot.sampledGameTick();
++        return age >= 0L && age <= maxAgeTicks() ? snapshot : null;
++    }
++
+     public static long lastReceivedAtMillis() {
+         return lastReceivedAtMillis;
+     }
+diff -ruN a/src/main/java/com/climatesync/compat/ClimateSyncHooks.java b/src/main/java/com/climatesync/compat/ClimateSyncHooks.java
+--- a/src/main/java/com/climatesync/compat/ClimateSyncHooks.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/compat/ClimateSyncHooks.java	2027-01-02 22:06:53.268655785 +0800
+@@ -1,5 +1,8 @@
+ package com.climatesync.compat;
+ 
++import com.climatesync.ClimateSyncConfig;
++import com.climatesync.atmosphere.AtmosphereSnapshot;
++import com.climatesync.client.ClientAtmosphereCache;
+ import com.enzonic.aeronauticswinds.weather.BiomeWeather;
+ import java.util.concurrent.atomic.AtomicLong;
+ import net.minecraft.core.BlockPos;
+@@ -18,18 +21,23 @@
+     private static final AtomicLong AIR_C_SERVER_REPLACED = new AtomicLong();
+     private static final AtomicLong AIR_C_SERVER_ORIGINAL = new AtomicLong();
+     private static final AtomicLong AIR_C_CLIENT_ORIGINAL = new AtomicLong();
++    private static final AtomicLong AIR_C_CLIENT_REPLACED = new AtomicLong();
+     private static final AtomicLong ALT_SERVER_REPLACED = new AtomicLong();
+     private static final AtomicLong ALT_SERVER_ORIGINAL = new AtomicLong();
+     private static final AtomicLong ALT_CLIENT_ORIGINAL = new AtomicLong();
++    private static final AtomicLong ALT_CLIENT_REPLACED = new AtomicLong();
+     private static final AtomicLong SAMPLE_WIND_SERVER_REPLACED = new AtomicLong();
+     private static final AtomicLong SAMPLE_WIND_SERVER_ORIGINAL = new AtomicLong();
+     private static final AtomicLong SAMPLE_WIND_CLIENT_ORIGINAL = new AtomicLong();
++    private static final AtomicLong SAMPLE_WIND_CLIENT_REPLACED = new AtomicLong();
+     private static final AtomicLong SAMPLE_TEMP_SERVER_REPLACED = new AtomicLong();
+     private static final AtomicLong SAMPLE_TEMP_SERVER_ORIGINAL = new AtomicLong();
+     private static final AtomicLong SAMPLE_TEMP_CLIENT_ORIGINAL = new AtomicLong();
++    private static final AtomicLong SAMPLE_TEMP_CLIENT_REPLACED = new AtomicLong();
+     private static final AtomicLong WIND_TO_SERVER_REPLACED = new AtomicLong();
+     private static final AtomicLong WIND_TO_SERVER_ORIGINAL = new AtomicLong();
+     private static final AtomicLong WIND_TO_CLIENT_ORIGINAL = new AtomicLong();
++    private static final AtomicLong WIND_TO_CLIENT_REPLACED = new AtomicLong();
+     private static final AtomicLong WEATHER_DELTA_SUPPRESSED = new AtomicLong();
+     private static volatile boolean lastWithSeasonSeen;
+     private static volatile boolean lastWithSeason;
+@@ -52,6 +60,44 @@
+     }
+ 
+     /**
++     * Client-side counterpart of {@link #shouldUseEarthClimate}. The Earth Platform generator is
++     * server-side only, so on the client the cubic dimension, the installed Earth Platform and
++     * a fresh snapshot received from the server ({@link ClientAtmosphereCache}) are the proof
++     * that the server runs the ClimateSync adapter in this level. Without such a snapshot the
++     * client keeps Create: Atmospherics' own values.
++     *
++     * @return a fresh synced snapshot for this level, or {@code null} when the client must keep
++     *         the original Create: Atmospherics value
++     */
++    public static AtmosphereSnapshot clientSnapshot(Level level) {
++        if (level == null || !level.isClientSide || !isCubic(level) || !CompatState.hasEarthPlatform()
++                || !ClimateSyncConfig.integrationEnabled() || !ClimateSyncConfig.atmosphericsEnabled()) {
++            return null;
++        }
++        return ClientAtmosphereCache.fresh(level.dimension().location().toString(), level.getGameTime());
++    }
++
++    /**
++     * Client-side replacement of {@code BiomeClimate.airC(season, day)}: the Earth Platform base,
++     * diurnal and (optionally) seasonal terms of the latest synced snapshot. Weather, heat
++     * field, rain and events are still added by Create: Atmospherics' own code afterwards, so
++     * the client computes the same air temperature as the server for the same position.
++     *
++     * @return the replacement temperature in Celsius, or {@code NaN} to keep the original
++     */
++    public static double clientAirC(Level level, boolean withSeason) {
++        AtmosphereSnapshot snapshot = clientSnapshot(level);
++        if (snapshot == null) {
++            return Double.NaN;
++        }
++        double value = snapshot.baselineTemperatureC() + snapshot.diurnalDeltaC();
++        if (withSeason) {
++            value += snapshot.seasonalDeltaC();
++        }
++        return value;
++    }
++
++    /**
+      * Replaces {@code BiomeClimate.airC(season, day)} in {@code earthplatform:cubic}.
+      * <p>
+      * Returns the absolute air temperature before weather and before the local
+@@ -93,9 +139,11 @@
+         lastWithSeason = withSeason;
+         lastWithSeasonSeen = true;
+         if (level.isClientSide) {
+-            // The Earth Platform generator is server-side only, so the client always keeps the
+-            // original value here; counting it proves the mixin also applied on the client.
+-            AIR_C_CLIENT_ORIGINAL.incrementAndGet();
++            if (replaced) {
++                AIR_C_CLIENT_REPLACED.incrementAndGet();
++            } else {
++                AIR_C_CLIENT_ORIGINAL.incrementAndGet();
++            }
+         } else if (replaced) {
+             AIR_C_SERVER_REPLACED.incrementAndGet();
+         } else {
+@@ -114,7 +162,11 @@
+             return;
+         }
+         if (level.isClientSide) {
+-            ALT_CLIENT_ORIGINAL.incrementAndGet();
++            if (replaced) {
++                ALT_CLIENT_REPLACED.incrementAndGet();
++            } else {
++                ALT_CLIENT_ORIGINAL.incrementAndGet();
++            }
+         } else if (replaced) {
+             ALT_SERVER_REPLACED.incrementAndGet();
+         } else {
+@@ -134,6 +186,10 @@
+         return AIR_C_CLIENT_ORIGINAL.get();
+     }
+ 
++    public static long airCClientReplaced() {
++        return AIR_C_CLIENT_REPLACED.get();
++    }
++
+     public static long altitudeServerReplaced() {
+         return ALT_SERVER_REPLACED.get();
+     }
+@@ -146,6 +202,10 @@
+         return ALT_CLIENT_ORIGINAL.get();
+     }
+ 
++    public static long altitudeClientReplaced() {
++        return ALT_CLIENT_REPLACED.get();
++    }
++
+     /** @return whether the {@code airC} wrap has observed any cubic call yet */
+     public static boolean lastWithSeasonSeen() {
+         return lastWithSeasonSeen;
+@@ -164,7 +224,11 @@
+             return;
+         }
+         if (level.isClientSide) {
+-            SAMPLE_WIND_CLIENT_ORIGINAL.incrementAndGet();
++            if (replaced) {
++                SAMPLE_WIND_CLIENT_REPLACED.incrementAndGet();
++            } else {
++                SAMPLE_WIND_CLIENT_ORIGINAL.incrementAndGet();
++            }
+         } else if (replaced) {
+             SAMPLE_WIND_SERVER_REPLACED.incrementAndGet();
+         } else {
+@@ -178,7 +242,11 @@
+             return;
+         }
+         if (level.isClientSide) {
+-            SAMPLE_TEMP_CLIENT_ORIGINAL.incrementAndGet();
++            if (replaced) {
++                SAMPLE_TEMP_CLIENT_REPLACED.incrementAndGet();
++            } else {
++                SAMPLE_TEMP_CLIENT_ORIGINAL.incrementAndGet();
++            }
+         } else if (replaced) {
+             SAMPLE_TEMP_SERVER_REPLACED.incrementAndGet();
+         } else {
+@@ -192,7 +260,11 @@
+             return;
+         }
+         if (level.isClientSide) {
+-            WIND_TO_CLIENT_ORIGINAL.incrementAndGet();
++            if (replaced) {
++                WIND_TO_CLIENT_REPLACED.incrementAndGet();
++            } else {
++                WIND_TO_CLIENT_ORIGINAL.incrementAndGet();
++            }
+         } else if (replaced) {
+             WIND_TO_SERVER_REPLACED.incrementAndGet();
+         } else {
+@@ -212,6 +284,10 @@
+         return SAMPLE_WIND_CLIENT_ORIGINAL.get();
+     }
+ 
++    public static long sampleWindClientReplaced() {
++        return SAMPLE_WIND_CLIENT_REPLACED.get();
++    }
++
+     public static long sampleTemperatureServerReplaced() {
+         return SAMPLE_TEMP_SERVER_REPLACED.get();
+     }
+@@ -224,6 +300,10 @@
+         return SAMPLE_TEMP_CLIENT_ORIGINAL.get();
+     }
+ 
++    public static long sampleTemperatureClientReplaced() {
++        return SAMPLE_TEMP_CLIENT_REPLACED.get();
++    }
++
+     public static long windToServerReplaced() {
+         return WIND_TO_SERVER_REPLACED.get();
+     }
+@@ -236,6 +316,10 @@
+         return WIND_TO_CLIENT_ORIGINAL.get();
+     }
+ 
++    public static long windToClientReplaced() {
++        return WIND_TO_CLIENT_REPLACED.get();
++    }
++
+     /** Records that AW's Cold Sweat climate modifier weather-delta term was suppressed in cubic. */
+     public static void noteWeatherDeltaSuppressed(Level level) {
+         if (level != null && isCubic(level)) {
+diff -ruN a/src/main/java/com/climatesync/compat/EarthPlatformBridge.java b/src/main/java/com/climatesync/compat/EarthPlatformBridge.java
+--- a/src/main/java/com/climatesync/compat/EarthPlatformBridge.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/compat/EarthPlatformBridge.java	2027-01-02 22:06:53.268655785 +0800
+@@ -8,6 +8,8 @@
+ import io.earthplatform.minecraft.cubic.ServerCubeWorld;
+ import io.earthplatform.minecraft.cubic.compat.EarthTemperature;
+ import io.earthplatform.minecraft.cubic.earth.EarthGenerator;
++import java.util.Map;
++import java.util.concurrent.ConcurrentHashMap;
+ import net.minecraft.world.level.Level;
+ 
+ /**
+@@ -57,6 +59,30 @@
+         return withDiurnal - celsius;
+     }
+ 
++    /**
++     * Diurnal swing in Minecraft temperature units for a geographic humidity normal, the same
++     * range Earth Platform uses for Cold Sweat ({@code 0.28} humid .. {@code 0.45} arid), but
++     * driven by the climatological humidity of the column instead of the vanilla biome's
++     * precipitation flag. In {@code earthplatform:cubic} the biome is a coarse climate-zone
++     * mapping that can differ between neighbouring blocks, which made the day/night swing jump
++     * by several degrees at biome borders.
++     *
++     * @param typicalHumidity climatological relative humidity {@code 0..1} (see {@link GeoClimateSample})
++     */
++    public static double diurnalSwingMc(double typicalHumidity) {
++        double t = clamp((typicalHumidity - 0.20) / 0.40, 0.0, 1.0);
++        return 0.45 - 0.17 * t;
++    }
++
++    /**
++     * Diurnal part of Earth Platform's temperature for an explicit swing, in Celsius: the same
++     * phase and formula as {@link #diurnalDeltaC(double, long, boolean)}.
++     */
++    public static double diurnalDeltaC(double celsius, long dayTime, double swingMc) {
++        double withDiurnal = (celsius / CELSIUS_PER_MC + swingMc * Math.sin((double) dayTime * Math.PI / 12000.0)) * CELSIUS_PER_MC;
++        return withDiurnal - celsius;
++    }
++
+     /** Geographic position and terrain elevation reported by Earth Platform. */
+     public record GeoInfo(double latitude, double longitude, double elevationMeters) {
+     }
+@@ -123,6 +149,49 @@
+      * expose wind normals, relative humidity or distance to coast, so those fields are
+      * documented approximations (see {@link GeoClimateSample}).
+      */
++    /**
++     * Cell cache for {@link #geoClimate}: the climate normals of a column (latitude, longitude,
++     * Koppen class, precipitation, CHELSA mean / warmest quarter) are static, and the hot
++     * Create: Atmospherics hooks ({@code BiomeClimate.airC} replacement) ask for them on every
++     * temperature sample. Entries are bounded and never reference the level.
++     */
++    private record GeoKey(String dimension, int cellX, int cellY, int cellZ) {
++    }
++
++    private static final int GEO_CELL_SIZE = 32;
++    private static final int GEO_MAX_ENTRIES = 8192;
++    private static final Map<GeoKey, GeoClimateSample> GEO_CACHE = new ConcurrentHashMap<>();
++
++    /** {@link #geoClimate} through the bounded per-cell cache (same result, cheap on the hot path). */
++    public static GeoClimateSample geoClimateCached(Level level, int x, int y, int z) {
++        if (level == null) {
++            return geoClimate(level, x, y, z);
++        }
++        GeoKey key = new GeoKey(level.dimension().location().toString(),
++                Math.floorDiv(x, GEO_CELL_SIZE), Math.floorDiv(y, GEO_CELL_SIZE), Math.floorDiv(z, GEO_CELL_SIZE));
++        GeoClimateSample cached = GEO_CACHE.get(key);
++        if (cached != null) {
++            return cached;
++        }
++        GeoClimateSample computed = geoClimate(level, x, y, z);
++        if (GEO_CACHE.size() >= GEO_MAX_ENTRIES) {
++            // Bounded: drop ~10% of the entries (any subset; the normals are recomputed on demand).
++            int removed = 0;
++            for (Map.Entry<GeoKey, GeoClimateSample> entry : GEO_CACHE.entrySet()) {
++                if (GEO_CACHE.remove(entry.getKey(), entry.getValue()) && ++removed >= GEO_MAX_ENTRIES / 10) {
++                    break;
++                }
++            }
++        }
++        GEO_CACHE.put(key, computed);
++        return computed;
++    }
++
++    /** Drops the per-cell geography cache (server stop / config reload). */
++    public static void clearGeoCache() {
++        GEO_CACHE.clear();
++    }
++
+     public static GeoClimateSample geoClimate(Level level, int x, int y, int z) {
+         if (level == null) {
+             return fallbackSample(0.0, 0.0, 0.0, Integer.MIN_VALUE);
+@@ -163,7 +232,8 @@
+                 double humidity = estimateHumidity(climate.koppen(), precip, meanC);
+                 return new GeoClimateSample(
+                         latitude, longitude, elevation, surfaceY,
+-                        meanC, precip, climate.koppen(),
++                        meanC, Double.isFinite(climate.warmestQuarter()) ? climate.warmestQuarter() : Double.NaN,
++                        precip, climate.koppen(),
+                         humidity, typicalWindSpeed, prevailingAngle,
+                         GeoClimateSample.ORIGIN_CHELSA, 0.55);
+             }
+@@ -183,7 +253,7 @@
+         double humidity = clamp(0.35 + 0.25 * Math.cos(Math.toRadians(latitude)), 0.20, 0.75);
+         return new GeoClimateSample(
+                 latitude, longitude, elevation, surfaceY,
+-                meanC, 0.0, 0,
++                meanC, Double.NaN, 0.0, 0,
+                 humidity, typicalWindSpeed, prevailingAngle,
+                 GeoClimateSample.ORIGIN_GEOGRAPHY_ESTIMATE, 0.30);
+     }
+@@ -191,7 +261,7 @@
+     private static GeoClimateSample fallbackSample(double latitude, double longitude, double elevation, int surfaceY) {
+         return new GeoClimateSample(
+                 latitude, longitude, elevation, surfaceY,
+-                0.0, 0.0, 0,
++                0.0, Double.NaN, 0.0, 0,
+                 0.5, 4.0, estimatePrevailingAngle(latitude),
+                 GeoClimateSample.ORIGIN_FALLBACK, 0.10);
+     }
+diff -ruN a/src/main/java/com/climatesync/compat/SeasonBridge.java b/src/main/java/com/climatesync/compat/SeasonBridge.java
+--- a/src/main/java/com/climatesync/compat/SeasonBridge.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/compat/SeasonBridge.java	2027-01-02 22:06:53.268655785 +0800
+@@ -1,6 +1,7 @@
+ package com.climatesync.compat;
+ 
+ import com.climatesync.ClimateSyncConfig;
++import com.climatesync.atmosphere.GeoClimateSample;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Holder;
+ import net.minecraft.world.level.Level;
+@@ -19,25 +20,37 @@
+  * <ul>
+  *   <li><b>Calendar:</b> Serene Seasons supplies the season phase (season, sub-season, day,
+  *       durations, dimension whitelist).</li>
+- *   <li><b>Temperature curve:</b> Cold Sweat's configured seasonal ranges
+- *       ({@code ConfigSettings.SPRING/SUMMER/AUTUMN/WINTER_TEMPS}) are used when Cold Sweat is
+- *       installed and the curve source resolves to {@code cold_sweat}; otherwise ClimateSync's
+- *       own safe configurable curve is used (amplitude default 0.0, no invented offsets).</li>
+- *   <li><b>Tropical regions:</b> Serene Seasons reports {@code usesTropicalSeasons(biome)} and
+- *       {@code getTropicalSeason()}; the temperate temperature curve is scaled by
+- *       {@code temperature.seasonal.tropicalScale} (default 0.0) so tropical positions do not
+- *       receive temperate winter cooling.</li>
+- *   <li><b>Hemispheres:</b> the installed Serene Seasons API exposes no hemisphere flag, so
+- *       opposite-hemisphere seasons are <b>not</b> claimed to be supported.</li>
++ *   <li><b>Temperature curve:</b> three sources. {@link #CURVE_EARTH_PLATFORM} is Earth
++ *       Platform's own geographic curve (CHELSA warmest quarter as amplitude, hemisphere-aware,
++ *       driven by the Serene Seasons calendar). {@link #CURVE_COLD_SWEAT} reproduces Cold Sweat's
++ *       configured temperate ranges, {@link #CURVE_CLIMATESYNC} ClimateSync's own sinusoidal
++ *       curve (amplitude default 0.0, no invented offsets).</li>
++ *   <li><b>Tropical regions:</b> with the Earth Platform curve the amplitude is already
++ *       geographic, so no tropical scaling is needed. With the other curves the position is
++ *       classified from the geography of the column (Koppen class / latitude) when it is known
++ *       and from Serene Seasons' {@code usesTropicalSeasons(biome)} otherwise; tropical
++ *       positions get the temperate curve scaled by {@code temperature.seasonal.tropicalScale}
++ *       (default 0.0).</li>
++ *   <li><b>Hemispheres:</b> Serene Seasons has no hemisphere flag; the Earth Platform curve
++ *       applies the opposite sign south of the equator, so the calendar stays global while the
++ *       temperature offset is physically right on both hemispheres.</li>
+  * </ul>
+  * The seasonal offset is applied exactly once, by the single consumer of
+- * {@link #seasonalDeltaC(Level, BlockPos)} / {@code AtmosphereEngine}.
++ * {@link #seasonalDeltaC(Level, BlockPos, GeoClimateSample)} / {@code AtmosphereEngine}.
+  */
+ public final class SeasonBridge {
+     public static final String CURVE_COLD_SWEAT = "cold_sweat";
+     public static final String CURVE_CLIMATESYNC = "climatesync";
++    public static final String CURVE_EARTH_PLATFORM = "earth_platform";
+     public static final String CURVE_NONE = "none";
+ 
++    /**
++     * Calendar fraction of the year at which the Serene Seasons cycle starts (first day of
++     * spring = meteorological spring, March 1 = day 59 of a 365-day year). Earth Platform's
++     * {@code EarthWeatherProfile} counts the year from January 1.
++     */
++    private static final double SPRING_START_YEAR_FRACTION = 59.0 / 365.0;
++
+     private SeasonBridge() {
+     }
+ 
+@@ -74,7 +87,7 @@
+         if (state == null) {
+             return null;
+         }
+-        boolean tropical = isTropical(level, pos);
++        boolean tropical = isTropical(level, pos, null);
+         Season.TropicalSeason tropicalSeason = null;
+         try {
+             tropicalSeason = state.getTropicalSeason();
+@@ -108,6 +121,24 @@
+         return info(level, reference);
+     }
+ 
++    /**
++     * @return {@code true} for tropical positions. With the geography of the column the Koppen
++     *         class decides (tropical rainforest / monsoon / savanna), falling back to the
++     *         latitude when the class is unknown; without geography Serene Seasons' biome flag.
++     */
++    public static boolean isTropical(Level level, BlockPos pos, GeoClimateSample geo) {
++        if (geo != null) {
++            if (geo.koppen() >= 1 && geo.koppen() <= 4) {
++                return true;
++            }
++            if (geo.koppen() == 0) {
++                return Math.abs(geo.latitude()) < 23.5;
++            }
++            return false;
++        }
++        return isTropical(level, pos);
++    }
++
+     /** @return {@code true} when Serene Seasons treats the biome at {@code pos} as tropical */
+     public static boolean isTropical(Level level, BlockPos pos) {
+         if (level == null || pos == null) {
+@@ -125,10 +156,12 @@
+      * Seasonal temperature offset in Celsius for this position.
+      * <p>
+      * Applied exactly once by the unified temperature model. Returns {@code 0.0} when Serene
+-     * Seasons is absent/not whitelisted, when the season source is disabled, when the curve is
+-     * unavailable, or for tropical positions with the default tropical scale (0.0).
++     * Seasons is absent/not whitelisted or when the season source is disabled. With the Earth
++     * Platform curve the offset is {@code amplitude * sin(2 pi (year - 0.2917))} of the
++     * column's climate normal; with the other curves tropical positions receive the temperate
++     * offset scaled by {@code seasonal.tropicalScale} (default 0.0).
+      */
+-    public static double seasonalDeltaC(Level level, BlockPos pos) {
++    public static double seasonalDeltaC(Level level, BlockPos pos, GeoClimateSample geo) {
+         if (level == null || pos == null) {
+             return 0.0;
+         }
+@@ -143,9 +176,11 @@
+         if (info == null || !info.whitelisted()) {
+             return 0.0;
+         }
+-        String curve = resolveCurveSource();
++        String curve = resolveCurveSource(geo);
+         double offsetC;
+-        if (CURVE_COLD_SWEAT.equals(curve)) {
++        if (CURVE_EARTH_PLATFORM.equals(curve)) {
++            offsetC = earthPlatformCurveC(info, geo);
++        } else if (CURVE_COLD_SWEAT.equals(curve)) {
+             try {
+                 offsetC = ColdSweatSeasonBridge.seasonOffsetC(level);
+             } catch (Throwable ignored) {
+@@ -156,12 +191,17 @@
+         } else {
+             offsetC = 0.0;
+         }
+-        if (info.tropical()) {
++        if (!CURVE_EARTH_PLATFORM.equals(curve) && info.tropical()) {
+             offsetC *= ClimateSyncConfig.seasonalTropicalScale();
+         }
+         return Double.isFinite(offsetC) ? offsetC : 0.0;
+     }
+ 
++    /** Legacy variant without geography: the tropical flag comes from the biome. */
++    public static double seasonalDeltaC(Level level, BlockPos pos) {
++        return seasonalDeltaC(level, pos, null);
++    }
++
+     /** Seasonal offset for a level using its shared spawn position (diagnostics/legacy callers). */
+     public static double seasonalDeltaC(Level level) {
+         if (level == null) {
+@@ -176,21 +216,75 @@
+         return seasonalDeltaC(level, reference);
+     }
+ 
+-    /** @return the curve source actually used: {@code cold_sweat}, {@code climatesync} or {@code none} */
+-    public static String resolveCurveSource() {
++    /**
++     * Earth Platform's seasonal temperature term for the current Serene Seasons calendar phase:
++     * {@code amplitude * hemisphere * sin(2 pi (yearFraction - 0.2917))}, the same shape as
++     * {@code EarthWeatherProfile.of}. The amplitude is the column's
++     * {@link GeoClimateSample#seasonalAmplitudeC()}.
++     */
++    public static double earthPlatformCurveC(SeasonInfo info, GeoClimateSample geo) {
++        if (info == null || geo == null) {
++            return 0.0;
++        }
++        return earthPlatformCurveC(info, geo.latitude(), geo.seasonalAmplitudeC());
++    }
++
++    /** Same curve with explicit latitude and amplitude (diagnostics). */
++    public static double earthPlatformCurveC(SeasonInfo info, double latitude, double amplitudeC) {
++        if (info == null || info.cycleDuration() <= 0) {
++            return 0.0;
++        }
++        double year = yearFraction(info);
++        double hemisphere = latitude >= 0.0 ? 1.0 : -1.0;
++        double summer = hemisphere * Math.sin(2.0 * Math.PI * (year - 0.2916666666666667));
++        double amplitude = Double.isFinite(amplitudeC) ? Math.max(0.0, amplitudeC) : 0.0;
++        return amplitude * summer;
++    }
++
++    /**
++     * Calendar fraction of the year (0 = January 1) for a Serene Seasons state: the cycle
++     * starts at the first day of spring, which is day 59 of the calendar year.
++     */
++    public static double yearFraction(SeasonInfo info) {
++        if (info == null || info.cycleDuration() <= 0) {
++            return Double.NaN;
++        }
++        double seasonCycle = Math.floorMod(info.seasonCycleTicks(), info.cycleDuration())
++                / (double) info.cycleDuration();
++        double year = (SPRING_START_YEAR_FRACTION + seasonCycle) % 1.0;
++        return year < 0.0 ? year + 1.0 : year;
++    }
++
++    /**
++     * @return the curve source actually used for a column: {@link #CURVE_EARTH_PLATFORM},
++     *         {@link #CURVE_COLD_SWEAT}, {@link #CURVE_CLIMATESYNC} or {@link #CURVE_NONE}
++     */
++    public static String resolveCurveSource(GeoClimateSample geo) {
+         String configured = ClimateSyncConfig.seasonCurve();
+-        if ("cold_sweat".equalsIgnoreCase(configured)) {
++        if (CURVE_EARTH_PLATFORM.equalsIgnoreCase(configured)) {
++            return geo != null ? CURVE_EARTH_PLATFORM : CURVE_NONE;
++        }
++        if (CURVE_COLD_SWEAT.equalsIgnoreCase(configured)) {
+             return CompatState.hasColdSweatSeasons() ? CURVE_COLD_SWEAT : CURVE_NONE;
+         }
+-        if ("climatesync".equalsIgnoreCase(configured)) {
++        if (CURVE_CLIMATESYNC.equalsIgnoreCase(configured)) {
+             return CURVE_CLIMATESYNC;
+         }
+-        // auto: prefer the Cold Sweat configured ranges when that mod is installed
++        // auto: the geographic curve when the column's geography is known, else Cold Sweat's
++        // configured ranges when that mod is installed, else ClimateSync's own curve.
++        if (geo != null) {
++            return CURVE_EARTH_PLATFORM;
++        }
+         return CompatState.hasColdSweatSeasons() ? CURVE_COLD_SWEAT : CURVE_CLIMATESYNC;
+     }
+ 
++    /** Legacy variant without geography (diagnostics/legacy callers). */
++    public static String resolveCurveSource() {
++        return resolveCurveSource(null);
++    }
++
+     /** @return the curve source used for a specific position (diagnostics) */
+-    public static String curveSource(Level level, BlockPos pos) {
++    public static String curveSource(Level level, BlockPos pos, GeoClimateSample geo) {
+         if (level == null || pos == null || !CompatState.hasSereneSeasons()
+                 || !ClimateSyncConfig.sereneSeasonsEnabled()
+                 || !"serene_seasons".equalsIgnoreCase(ClimateSyncConfig.seasonSource())) {
+@@ -200,13 +294,19 @@
+         if (info == null || !info.whitelisted()) {
+             return CURVE_NONE;
+         }
+-        String curve = resolveCurveSource();
+-        if (CURVE_COLD_SWEAT.equals(curve) && info.tropical() && ClimateSyncConfig.seasonalTropicalScale() == 0.0) {
++        String curve = resolveCurveSource(geo);
++        if (!CURVE_EARTH_PLATFORM.equals(curve) && info.tropical()
++                && ClimateSyncConfig.seasonalTropicalScale() == 0.0) {
+             return CURVE_NONE;
+         }
+         return curve;
+     }
+ 
++    /** Legacy variant without geography (diagnostics/legacy callers). */
++    public static String curveSource(Level level, BlockPos pos) {
++        return curveSource(level, pos, null);
++    }
++
+     /**
+      * ClimateSync's own seasonal curve: a documented sinusoidal model over the Serene Seasons
+      * year with configurable amplitude in Celsius (default 0.0, so nothing is invented when Cold
+diff -ruN a/src/main/java/com/climatesync/compat/coldsweat/ClimateSyncTempModifier.java b/src/main/java/com/climatesync/compat/coldsweat/ClimateSyncTempModifier.java
+--- a/src/main/java/com/climatesync/compat/coldsweat/ClimateSyncTempModifier.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/compat/coldsweat/ClimateSyncTempModifier.java	2027-01-02 22:06:53.268655785 +0800
+@@ -338,9 +338,9 @@
+                         timeMultiplier, -1.0, 1.0)
+                 : 0.0;
+ 
+-        int requestedSamples = 9;
+-        // entity type based sample count is applied by the caller only when it has an entity;
+-        // computeExternal(entityBlockPos) keeps the smallest grid for non-entity callers.
++        // Cold Sweat's smallest grid (3x3) for non-entity callers, unless the config asks for
++        // the entity position only (cold_sweat.spatialSamples).
++        int requestedSamples = ClimateSyncConfig.coldSweatSpatialSamples();
+         return computeGrid(level, entPos, requestedSamples, structureTemp.getSecond(), dimOffset);
+     }
+ 
+@@ -381,8 +381,14 @@
+                 ? CSMath.blend(dimTempOffset.getMinTemp(), dimTempOffset.getMaxTemp(),
+                         timeMultiplier, -1.0, 1.0)
+                 : 0.0;
+-        int samples = entity instanceof Player ? 49
+-                : (entity.getType().is(ModEntityTags.TEMPERATURE_SENSITIVE) ? 16 : 9);
++        int samples = ClimateSyncConfig.coldSweatSpatialSamples();
++        if (samples > 1) {
++            // Cold Sweat's own sample counts (49 player / 16 temperature-sensitive / 9 other),
++            // capped by the configured count.
++            int coldSweatSamples = entity instanceof Player ? 49
++                    : (entity.getType().is(ModEntityTags.TEMPERATURE_SENSITIVE) ? 16 : 9);
++            samples = Math.min(samples, coldSweatSamples);
++        }
+         return computeGrid(level, entPos, samples, structureTemp.getSecond(), dimOffset);
+     }
+ 
+@@ -392,9 +398,16 @@
+         long hitsBefore = AtmosphereEngine.snapshotCacheHits();
+         long computedBefore = AtmosphereEngine.snapshotsComputed();
+         boolean ceiling = level.dimensionType().hasCeiling();
+-        List<BlockPos> grid = ceiling
+-                ? WorldHelper.getPositionCube(entPos, (int) Math.sqrt(Math.max(1, samples)), 10)
+-                : WorldHelper.getPositionGrid(entPos, samples, 10);
++        // With cold_sweat.spatialSamples = 1 the entity's own position is the sample: the Earth
++        // Platform climate is already spatially smooth, and a single position makes the Cold
++        // Sweat HUD agree with the Create: Atmospherics thermometer at the same spot (the
++        // grid blurred local shelter and the weather terms into an average that differed from
++        // the thermometer next to the player).
++        List<BlockPos> grid = samples <= 1
++                ? List.of(entPos)
++                : ceiling
++                        ? WorldHelper.getPositionCube(entPos, (int) Math.sqrt(Math.max(1, samples)), 10)
++                        : WorldHelper.getPositionGrid(entPos, samples, 10);
+         double dayPhase = Math.sin((double) level.dayTime() / CS_DAY_DIVISOR);
+ 
+         double sumMc = 0.0;
+diff -ruN a/src/main/java/com/climatesync/diagnostics/AtmosphereDiagnostics.java b/src/main/java/com/climatesync/diagnostics/AtmosphereDiagnostics.java
+--- a/src/main/java/com/climatesync/diagnostics/AtmosphereDiagnostics.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/diagnostics/AtmosphereDiagnostics.java	2027-01-02 22:06:53.268655785 +0800
+@@ -10,6 +10,7 @@
+ import com.climatesync.compat.CompatState;
+ import com.climatesync.compat.SeasonBridge;
+ import com.climatesync.compat.SimpleCloudsBridge;
++import com.climatesync.client.ClientAtmosphereCache;
+ import com.climatesync.compat.TwistermillBridge;
+ import com.climatesync.compat.coldsweat.ClimateSyncTempModifier;
+ import com.momosoftworks.coldsweat.api.temperature.modifier.TempModifier;
+@@ -154,7 +155,23 @@
+                     .append(" sampleTempReplaced=").append(ClimateSyncHooks.sampleTemperatureServerReplaced())
+                     .append(" windToReplaced=").append(ClimateSyncHooks.windToServerReplaced())
+                     .append(" weatherDeltaSuppressed=").append(ClimateSyncHooks.weatherDeltaSuppressed())
+-                    .append(" windChillCubic=0");
++                    .append(" windChillCubic=0")
++                    .append(" client[airCReplaced=").append(ClimateSyncHooks.airCClientReplaced())
++                    .append(" airCOriginal=").append(ClimateSyncHooks.airCClientOriginal())
++                    .append(" altReplaced=").append(ClimateSyncHooks.altitudeClientReplaced())
++                    .append(" sampleWindReplaced=").append(ClimateSyncHooks.sampleWindClientReplaced())
++                    .append(" sampleWindOriginal=").append(ClimateSyncHooks.sampleWindClientOriginal())
++                    .append(" sampleTempReplaced=").append(ClimateSyncHooks.sampleTemperatureClientReplaced())
++                    .append(" windToReplaced=").append(ClimateSyncHooks.windToClientReplaced())
++                    .append(" windToOriginal=").append(ClimateSyncHooks.windToClientOriginal())
++                    .append(" snapshotAgeTicks=");
++            if (CompatState.hasAtmospherics()) {
++                out.append(ClientAtmosphereCache.fresh(level.dimension().location().toString(), level.getGameTime()) == null
++                        ? "n/a" : "fresh");
++            } else {
++                out.append("n/a");
++            }
++            out.append("]");
+         }
+ 
+         if (ClimateSyncConfig.diagSimpleClouds()) {
+diff -ruN a/src/main/java/com/climatesync/diagnostics/ClimateDiagnostics.java b/src/main/java/com/climatesync/diagnostics/ClimateDiagnostics.java
+--- a/src/main/java/com/climatesync/diagnostics/ClimateDiagnostics.java	2027-01-02 22:06:53.265655788 +0800
++++ b/src/main/java/com/climatesync/diagnostics/ClimateDiagnostics.java	2027-01-02 22:06:53.268655785 +0800
+@@ -7,8 +7,11 @@
+ import com.climatesync.compat.ColdSweatBridge;
+ import com.climatesync.compat.CompatState;
+ import com.climatesync.compat.DiurnalReference;
++import com.climatesync.atmosphere.GeoClimateSample;
++import com.climatesync.atmosphere.WindState;
+ import com.climatesync.compat.EarthPlatformBridge;
+ import com.climatesync.compat.SableProjection;
++import com.climatesync.compat.SeasonBridge;
+ import com.enzonic.aeronauticswinds.WindsSim;
+ import com.enzonic.aeronauticswinds.weather.BiomeWeather;
+ import com.momosoftworks.coldsweat.api.temperature.modifier.BiomeTempModifier;
+@@ -136,6 +139,8 @@
+         Vec3 playerProjected = SableProjection.projectOutOfSubLevel(level, Vec3.atCenterOf(playerBlock));
+         AtmosphericsSample playerSample = sampleAtmospherics(level, sim, playerBlock, playerProjected, dayTime);
+         double atmosphericsAtPlayerDisplayed = roundToTenth(playerSample.finalC);
++        GeoClimateSample playerGeo = EarthPlatformBridge.geoClimateCached(
++                level, playerBlock.getX(), playerBlock.getY(), playerBlock.getZ());
+ 
+         // --- Create: Atmospherics at the real thermometer block (bounded search around the player) ---
+         ThermometerSearch thermometerSearch = findNearestThermometer(level, player);
+@@ -329,7 +334,23 @@
+                 diurnalRefWet == null ? "n/a" : diurnalRefWet.toString(),
+                 csBiomeStats.appliedWetSamples, csBiomeStats.appliedDrySamples,
+                 c(csBiomeStats.averageAppliedDiurnal));
+-        ClimateSync.LOGGER.info(message + extra);
++        // Climate model inputs (geographic diurnal/season source) and the Twistermill rotor state.
++        String climate = String.format(
++                Locale.ROOT,
++                " climate[diurnalSource=%s swingMc=%s seasonCurve=%s amplitudeC=%s yearFraction=%s tropicalGeo=%s "
++                        + "koppen=%s humidity=%s warmestQuarterC=%s] twistermill[%s]",
++                ClimateSyncConfig.diurnalFromEarthPlatform() ? "earth_platform" : "biome",
++                fmt3(playerSample.diurnalSwingMc), playerSample.seasonCurve,
++                c(playerSample.seasonalAmplitudeC), fmt3(playerSample.yearFraction),
++                playerSample.tropicalGeo == null ? "n/a" : playerSample.tropicalGeo.toString(),
++                playerGeo.koppen(), fmt3(playerGeo.typicalHumidity()),
++                Double.isFinite(playerGeo.chelsaWarmestQuarterC()) ? c(playerGeo.chelsaWarmestQuarterC()) : "n/a",
++                twistermillRotorSummary(level, player));
++        ClimateSync.LOGGER.info(message + extra + climate);
++    }
++
++    private static String fmt3(double value) {
++        return Double.isFinite(value) ? String.format(Locale.ROOT, "%.3f", value) : "n/a";
+     }
+ 
+     // --- Create: Atmospherics chain at one point -------------------------------------------------
+@@ -347,6 +368,11 @@
+         double local = Double.NaN;
+         double finalC = Double.NaN;
+         double displayed = Double.NaN;
++        double diurnalSwingMc = Double.NaN;
++        double seasonalAmplitudeC = Double.NaN;
++        double yearFraction = Double.NaN;
++        String seasonCurve = "n/a";
++        Boolean tropicalGeo = null;
+     }
+ 
+     /**
+@@ -370,13 +396,30 @@
+         BlockPos awPos = BlockPos.containing(projected);
+ 
+         sample.epBase = EarthPlatformBridge.celsius(level, awPos.getX(), awPos.getY(), awPos.getZ());
+-        boolean precipitation = BiomeWeather.biomeAt(level, awPos).value().hasPrecipitation();
++        // Same single source as AtmosphereEngine.compute: the diurnal swing comes from the
++        // geographic humidity (temperature.diurnal.source = earth_platform) or from the
++        // vanilla biome's precipitation flag (biome), the seasonal offset from SeasonBridge.
++        GeoClimateSample awGeo = EarthPlatformBridge.geoClimateCached(level, awPos.getX(), awPos.getY(), awPos.getZ());
++        double swingMc = AtmosphereEngine.diurnalSwingMc(level, awPos, awGeo);
++        sample.diurnalSwingMc = swingMc;
+         sample.epDiurnal = Double.isFinite(sample.epBase)
+-                ? EarthPlatformBridge.diurnalDeltaC(sample.epBase, dayTime, precipitation)
++                ? EarthPlatformBridge.diurnalDeltaC(sample.epBase, dayTime, swingMc)
+                 : Double.NaN;
+-        // Single seasonal source: AtmosphereEngine/SeasonBridge (Cold Sweat curve when present,
+-        // otherwise the ClimateSync fallback curve), matching the unified temperature pipeline.
+-        sample.epSeason = AtmosphereEngine.seasonalDeltaC(level, awPos);
++        // Single seasonal source: AtmosphereEngine/SeasonBridge (Earth Platform geographic curve,
++        // Cold Sweat ranges or the ClimateSync fallback curve), matching the unified pipeline.
++        sample.epSeason = AtmosphereEngine.seasonalDeltaC(level, awPos, awGeo);
++        if (awGeo != null) {
++            sample.seasonalAmplitudeC = awGeo.seasonalAmplitudeC();
++            sample.tropicalGeo = SeasonBridge.isTropical(level, awPos, awGeo);
++            sample.seasonCurve = SeasonBridge.curveSource(level, awPos, awGeo);
++            if (CompatState.hasSereneSeasons()) {
++                try {
++                    sample.yearFraction = SeasonBridge.yearFraction(SeasonBridge.info(level, awPos));
++                } catch (Throwable ignored) {
++                    // informational only
++                }
++            }
++        }
+ 
+         if (sim == null) {
+             return sample;
+@@ -763,8 +806,12 @@
+     }
+ 
+     private static ThermometerSearch findNearestThermometer(ServerLevel level, ServerPlayer player) {
++        return findNearestBlockEntity(level, player, thermometerClass(), "no_thermometer_in_range");
++    }
++
++    /** Nearest block entity of {@code type} around the player (vanilla chunks, Earth Platform cubes, Sable sublevels). */
++    private static ThermometerSearch findNearestBlockEntity(ServerLevel level, ServerPlayer player, Class<?> type, String notFoundReason) {
+         ThermometerSearch result = new ThermometerSearch();
+-        Class<?> type = thermometerClass();
+         if (type == null) {
+             result.reason = "class_not_found";
+             return result;
+@@ -926,11 +973,100 @@
+                 && result.subLevelBlockEntities == 0) {
+             result.reason = "no_block_entities";
+         } else {
+-            result.reason = "no_thermometer_in_range";
++            result.reason = notFoundReason;
+         }
+         return result;
+     }
+ 
++    // --- Create: Twistermill wind rotor near the player ----------------------------------------
++
++    private static volatile boolean twistermillRotorClassResolved;
++    private static Class<?> twistermillRotorClass;
++
++    private static Class<?> twistermillRotorClass() {
++        if (!twistermillRotorClassResolved) {
++            try {
++                twistermillRotorClass = Class.forName("com.proventure.twistermill.blockentity.WindRotoBlockEntity");
++            } catch (Throwable ignored) {
++                twistermillRotorClass = null;
++            }
++            twistermillRotorClassResolved = true;
++        }
++        return twistermillRotorClass;
++    }
++
++    private static Object twistermillField(Object instance, String name) {
++        try {
++            java.lang.reflect.Field field = instance.getClass().getDeclaredField(name);
++            field.setAccessible(true);
++            return field.get(instance);
++        } catch (Throwable ignored) {
++            return null;
++        }
++    }
++
++    /**
++     * Why Create: Twistermill's wind rotor does (or does not) receive wind. Twistermill only
++     * samples wind on the server for a rotor that is {@code Outside} (at most
++     * {@code allowedBlocksAboveForOutside} solid blocks above it) and not submerged, so the
++     * rotor's own state is logged next to the ClimateSync bridge counters.
++     */
++    private static String twistermillRotorSummary(ServerLevel level, ServerPlayer player) {
++        if (!CompatState.hasTwistermill()) {
++            return "absent";
++        }
++        Class<?> type = twistermillRotorClass();
++        if (type == null) {
++            return "class_not_found";
++        }
++        try {
++            ThermometerSearch search = findNearestBlockEntity(level, player, type, "no_rotor_in_range");
++            if (search.pos == null) {
++                return "rotor=not_found reason=" + search.reason
++                        + " searchedBlockEntities=" + (search.blockEntities + search.cubeWorldBlockEntities + search.subLevelBlockEntities);
++            }
++            Object rotor = level.getBlockEntity(search.pos);
++            if (rotor == null || !type.isInstance(rotor)) {
++                return "rotor=" + pos(search.pos) + " unloaded";
++            }
++            Object outside = twistermillField(rotor, "isOutsideCached");
++            Object submerged = twistermillField(rotor, "submergedAtOutlet");
++            Object lastWind = twistermillField(rotor, "lastWindSpeed");
++            Object smoothed = twistermillField(rotor, "windSmoothed");
++            Object targetRpm = twistermillField(rotor, "targetRpmCached");
++            Object generatedRpm = twistermillField(rotor, "generatedRpm");
++            Object sable = twistermillField(rotor, "sableBackend");
++            String sableActive = "n/a";
++            if (sable != null) {
++                try {
++                    sableActive = String.valueOf(sable.getClass().getMethod("isActive").invoke(sable));
++                } catch (Throwable ignored) {
++                    // informational only
++                }
++            }
++            double climateSyncMps = Double.NaN;
++            try {
++                WindState wind = AtmosphereEngine.getWindState(level, search.pos.getX() + 0.5, search.pos.getY() + 0.5, search.pos.getZ() + 0.5);
++                if (wind != null) {
++                    climateSyncMps = wind.speed();
++                }
++            } catch (Throwable ignored) {
++                // informational only
++            }
++            return "rotor=" + pos(search.pos)
++                    + " outside=" + outside
++                    + " submerged=" + submerged
++                    + " sableActive=" + sableActive
++                    + " lastWindSpeed=" + lastWind
++                    + " windSmoothed=" + smoothed
++                    + " targetRpm=" + targetRpm
++                    + " generatedRpm=" + generatedRpm
++                    + " climateSyncWindMps=" + c(climateSyncMps);
++        } catch (Throwable error) {
++            return "error=" + error.getClass().getSimpleName();
++        }
++    }
++
+     // --- Formatting ---------------------------------------------------------------------------
+ 
+     private static String pos(BlockPos pos) {
+diff -ruN a/src/main/java/com/climatesync/mixin/WindsSimSimulationMixin.java b/src/main/java/com/climatesync/mixin/WindsSimSimulationMixin.java
+--- a/src/main/java/com/climatesync/mixin/WindsSimSimulationMixin.java	2027-01-02 22:06:53.266655787 +0800
++++ b/src/main/java/com/climatesync/mixin/WindsSimSimulationMixin.java	2027-01-02 22:06:53.269655785 +0800
+@@ -31,6 +31,10 @@
+  * </ul>
+  * Weather, drift, caves, rain, extreme weather, seasonal and rare events are still computed
+  * by the original code below those two calls.
++ * <p>
++ * The server evaluates Earth Platform directly; the client uses the snapshot synced by
++ * {@code AtmosphereSync} ({@link ClimateSyncHooks#clientSnapshot(Level)}) so both sides compute
++ * the same air temperature. Without a fresh snapshot the client keeps the original value.
+  */
+ @Pseudo
+ @Mixin(targets = "com.enzonic.aeronauticswinds.WindsSim$Simulation", remap = false)
+@@ -49,7 +53,8 @@
+             allow = 1
+     )
+     private double climatesync$altitude(Level level, double y, Operation<Double> original) {
+-        boolean useEarth = ClimateSyncHooks.shouldUseEarthClimate(level);
++        boolean useEarth = ClimateSyncHooks.shouldUseEarthClimate(level)
++                || (!level.isClientSide || ClimateSyncHooks.clientSnapshot(level) != null);
+         ClimateSyncHooks.noteAltitude(level, useEarth);
+         if (useEarth) {
+             return 64.0;
+@@ -81,8 +86,10 @@
+             @Local(argsOnly = true, ordinal = 0) boolean withSeason
+     ) {
+         boolean useEarth = ClimateSyncHooks.shouldUseEarthClimate(level);
+-        double replacement = useEarth ? ClimateSyncHooks.airC(level, x, y, z, withSeason) : Double.NaN;
+-        boolean replaced = useEarth && !Double.isNaN(replacement);
++        double replacement = useEarth
++                ? ClimateSyncHooks.airC(level, x, y, z, withSeason)
++                : ClimateSyncHooks.clientAirC(level, withSeason);
++        boolean replaced = Double.isFinite(replacement);
+         ClimateSyncHooks.noteAirC(level, withSeason, replaced);
+         if (replaced) {
+             return replacement;
+diff -ruN a/src/main/java/com/climatesync/mixin/WindsSimSimulationSampleMixin.java b/src/main/java/com/climatesync/mixin/WindsSimSimulationSampleMixin.java
+--- a/src/main/java/com/climatesync/mixin/WindsSimSimulationSampleMixin.java	2027-01-02 22:06:53.266655787 +0800
++++ b/src/main/java/com/climatesync/mixin/WindsSimSimulationSampleMixin.java	2027-01-02 22:06:53.269655785 +0800
+@@ -34,10 +34,16 @@
+  * fallback — never a sum of two base winds), and the sample temperature is replaced by the
+  * snapshot's physical air temperature (no wind chill).
+  * <p>
++ * Both sides receive the same snapshot: the server reads the authoritative
++ * {@link AtmosphereEngine} cell cache, the client the snapshot synced by
++ * {@code AtmosphereSync} ({@link ClimateSyncHooks#clientSnapshot(Level)}). Before the first
++ * snapshot arrives, or when it went stale, the client keeps Create: Atmospherics' own value, so
++ * client-side readouts (anemometer, wind vane) otherwise showed the Simple Clouds drift while
++ * the server-side climate sensor showed the ClimateSync wind.
++ * <p>
+  * Bypassed when {@link WindBypassContext} is active (ClimateSync reading the native AW wind
+  * field as fallback) or {@link WindChillContext} is active (the Cold Sweat climate modifier's
+- * own wind chill suppression). The client keeps the original value because the Earth Platform
+- * generator is server-side only.
++ * own wind chill suppression).
+  */
+ @Pseudo
+ @Mixin(targets = "com.enzonic.aeronauticswinds.WindsSim$Simulation", remap = false)
+@@ -52,18 +58,19 @@
+         if (sample == null || level == null) {
+             return sample;
+         }
+-        if (level.isClientSide || WindBypassContext.isActive() || WindChillContext.isActive()) {
++        if (WindBypassContext.isActive() || WindChillContext.isActive()) {
+             ClimateSyncHooks.noteSampleWind(level, false);
+             return sample;
+         }
+-        boolean active = ClimateSyncConfig.integrationEnabled()
+-                && ClimateSyncConfig.atmosphericsEnabled()
+-                && ClimateSyncHooks.shouldUseEarthClimate(level);
+-        if (!active || !(level instanceof ServerLevel serverLevel)) {
+-            ClimateSyncHooks.noteSampleWind(level, false);
+-            return sample;
++        boolean active = ClimateSyncConfig.integrationEnabled() && ClimateSyncConfig.atmosphericsEnabled();
++        AtmosphereSnapshot snapshot = null;
++        if (active) {
++            if (level.isClientSide) {
++                snapshot = ClimateSyncHooks.clientSnapshot(level);
++            } else if (ClimateSyncHooks.shouldUseEarthClimate(level) && level instanceof ServerLevel serverLevel) {
++                snapshot = AtmosphereEngine.getSnapshot(serverLevel, BlockPos.containing(x, y, z));
++            }
+         }
+-        AtmosphereSnapshot snapshot = AtmosphereEngine.getSnapshot(serverLevel, BlockPos.containing(x, y, z));
+         if (snapshot == null) {
+             ClimateSyncHooks.noteSampleWind(level, false);
+             return sample;
+diff -ruN a/src/main/java/com/climatesync/mixin/WindsSimSimulationSampleWindToMixin.java b/src/main/java/com/climatesync/mixin/WindsSimSimulationSampleWindToMixin.java
+--- a/src/main/java/com/climatesync/mixin/WindsSimSimulationSampleWindToMixin.java	2027-01-02 22:06:53.266655787 +0800
++++ b/src/main/java/com/climatesync/mixin/WindsSimSimulationSampleWindToMixin.java	2027-01-02 22:06:53.269655785 +0800
+@@ -26,8 +26,10 @@
+  * original fills the destination vector, the horizontal components are replaced by the single
+  * ClimateSync wind while the original vertical (thermal) component is preserved.
+  * <p>
+- * Bypassed for {@link WindBypassContext}, {@link WindChillContext}, the client and every
+- * non-cubic dimension.
++ * The server reads the authoritative {@link AtmosphereEngine} cell cache, the client the
++ * snapshot synced by {@code AtmosphereSync} ({@link ClimateSyncHooks#clientSnapshot(Level)}).
++ * Bypassed for {@link WindBypassContext}, {@link WindChillContext} and every non-cubic
++ * dimension.
+  */
+ @Pseudo
+ @Mixin(targets = "com.enzonic.aeronauticswinds.WindsSim$Simulation", remap = false)
+@@ -43,18 +45,18 @@
+         if (dest == null || level == null) {
+             return;
+         }
+-        if (level.isClientSide || WindBypassContext.isActive() || WindChillContext.isActive()) {
++        if (WindBypassContext.isActive() || WindChillContext.isActive()) {
+             ClimateSyncHooks.noteWindTo(level, false);
+             return;
+         }
+-        boolean active = ClimateSyncConfig.integrationEnabled()
+-                && ClimateSyncConfig.atmosphericsEnabled()
+-                && ClimateSyncHooks.shouldUseEarthClimate(level);
+-        if (!active || !(level instanceof ServerLevel serverLevel)) {
+-            ClimateSyncHooks.noteWindTo(level, false);
+-            return;
++        AtmosphereSnapshot snapshot = null;
++        if (ClimateSyncConfig.integrationEnabled() && ClimateSyncConfig.atmosphericsEnabled()) {
++            if (level.isClientSide) {
++                snapshot = ClimateSyncHooks.clientSnapshot(level);
++            } else if (ClimateSyncHooks.shouldUseEarthClimate(level) && level instanceof ServerLevel serverLevel) {
++                snapshot = AtmosphereEngine.getSnapshot(serverLevel, BlockPos.containing(x, y, z));
++            }
+         }
+-        AtmosphereSnapshot snapshot = AtmosphereEngine.getSnapshot(serverLevel, BlockPos.containing(x, y, z));
+         if (snapshot == null) {
+             ClimateSyncHooks.noteWindTo(level, false);
+             return;
